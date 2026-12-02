@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="2026 年终述职高定交互报告脱敏演示：暖白出版物风与高管暗夜驾驶舱双风格预览。" />
+  <title>2026 年终述职 · 高定交互报告演示</title>
+  <style>
+    :root {
+      --ivory: #FAF8F5;
+      --paper: #FFFFFF;
+      --subtle: #F3EFEA;
+      --ink: #18181B;
+      --warm-gray: #52525B;
+      --muted: #8C8A85;
+      --terracotta: #B8502D;
+      --terracotta-hover: #9A3F20;
+      --terracotta-soft: rgba(184, 80, 45, 0.08);
+      --terracotta-border: rgba(184, 80, 45, 0.24);
+      --obsidian: #0B0D10;
+      --carbon: #13161B;
+      --slate: #181C23;
+      --porcelain: #F4F4F5;
+      --silver: #A1A1AA;
+      --stone: #63666F;
+      --champagne: #D4A853;
+      --champagne-hover: #E2BA6A;
+      --champagne-soft: rgba(212, 168, 83, 0.12);
+      --champagne-border: rgba(212, 168, 83, 0.34);
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 520px at 12% -10%, rgba(184, 80, 45, 0.06), transparent 60%),
+        radial-gradient(900px 480px at 110% 110%, rgba(212, 168, 83, 0.08), transparent 58%),
+        var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lede {
+      margin: 16px auto 0;
+      max-width: 34em;
+      font-size: 0.9875rem;
+      line-height: 1.7;
+      color: var(--warm-gray);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 420px;
+      padding: 36px 32px 28px;
+      text-decoration: none;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+    }
+
+    .card:focus-visible {
+      outline: none;
+    }
+
+    .card--warm {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid rgba(24, 24, 27, 0.09);
+      box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03), 0 6px 20px rgba(24, 24, 27, 0.03);
+    }
+
+    .card--warm:hover,
+    .card--warm:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06), 0 14px 32px rgba(24, 24, 27, 0.05);
+    }
+
+    .card--dark {
+      background: var(--carbon);
+      color: var(--porcelain);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .card--dark:hover,
+    .card--dark:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .style-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .card--warm .style-tag { color: var(--terracotta); }
+    .card--dark .style-tag { color: var(--champagne); }
+
+    .card h2 {
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card--warm h2 { font-family: var(--font-serif); color: var(--ink); }
+    .card--dark h2 { font-family: var(--font-sans); color: var(--porcelain); font-weight: 580; }
+
+    .card p {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      max-width: 34em;
+    }
+
+    .card--warm p { color: var(--warm-gray); }
+    .card--dark p { color: var(--silver); }
+
+    .spacer { flex: 1; min-height: 28px; }
+
+    .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      background: var(--champagne-soft);
+      border: 1px solid var(--champagne-border);
+      color: var(--champagne);
+    }
+
+    .hint kbd {
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .card--warm .cta { color: var(--terracotta); }
+    .card--dark .cta { color: var(--champagne); }
+
+    .cta span[aria-hidden="true"] {
+      transition: transform 280ms var(--ease);
+    }
+
+    .card:hover .cta span[aria-hidden="true"],
+    .card:focus-visible .cta span[aria-hidden="true"] {
+      transform: translateX(4px);
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .wrap { width: min(1120px, calc(100% - 32px)); padding: 40px 0 36px; }
+      header { margin-bottom: 32px; text-align: left; }
+      .lede { margin-left: 0; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .card { min-height: 0; padding: 28px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">2026 Annual Review · Demo</div>
+      <h1>2026 年终述职<br />高定交互报告演示</h1>
+      <p class="lede">两份脱敏演示可直接在手机或电脑打开滑动预览。数据均为演示样本，不含真实经营信息。</p>
+    </header>
+
+    <main class="grid">
+      <a class="card card--warm" href="./demo-ops-2026.html">
+        <div class="style-tag">风格 A · 暖白出版物风</div>
+        <h2>互联网运营 / 产品年终述职</h2>
+        <p>咨询级信息层级与杂志封面式排版，适合向管理层呈现全年业绩、关键战役与明年规划。</p>
+        <div class="spacer"></div>
+        <div class="cta">打开演示 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="card card--dark" href="./demo-retail-2026.html">
+        <div class="style-tag">风格 B · 高管暗夜驾驶舱</div>
+        <h2>多门店经营复盘</h2>
+        <p>黑曜石底与香槟金强调色的经营驾驶舱，适合门店与业务负责人做年度复盘与经营汇报。</p>
+        <div class="spacer"></div>
+        <div class="hint">演示口令：<kbd>2026-REVIEW</kbd></div>
+        <div class="cta">打开演示 <span aria-hidden="true">→</span></div>
+      </a>
+    </main>
+
+    <footer>公开脱敏演示 · 仅供预览体验</footer>
+  </div>
+</body>
+</html>

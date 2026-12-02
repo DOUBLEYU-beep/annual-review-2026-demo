@@ -1,0 +1,5054 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="executive-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>2026 年度经营复盘 · 多门店即时零售（高管暗夜风）</title>
+  <style>
+/* ==========================================================================
+   Style A: 咨询极简 · 暖白出版物风 (Warm Editorial)
+   适用对象：互联网产品 / 运营 / 职能 P5–P7 年终述职
+   ========================================================================== */
+
+:root[data-theme="warm-editorial"],
+:root {
+  /* 1. 色彩系统 (Color Tokens) */
+  --bg-canvas: #FAF8F5;          /* 温润象牙纸白：全页底色 */
+  --bg-surface: #FFFFFF;         /* 纯净卡片面 */
+  --bg-subtle: #F3EFEA;          /* 柔和次级底：表格表头、标签、引用块 */
+  --bg-elevated: #FFFFFF;
+
+  --border-hairline: rgba(24, 24, 27, 0.09);
+  --border-strong: rgba(24, 24, 27, 0.18);
+
+  --text-primary: #18181B;       /* 炭墨黑：主标题、核心数字 */
+  --text-secondary: #52525B;     /* 理性暖灰：正文、项目说明 */
+  --text-muted: #8C8A85;         /* 弱辅助：页眉、单位、坐标轴 */
+
+  /* 唯一强调色：赤陶砖红 (Editorial Terracotta) */
+  --accent-primary: #B8502D;
+  --accent-hover: #9A3F20;
+  --accent-soft: rgba(184, 80, 45, 0.08);
+  --accent-border: rgba(184, 80, 45, 0.24);
+
+  /* 正负语义色（低饱和印刷质感） */
+  --semantic-positive: #1F6F50;
+  --semantic-positive-bg: rgba(31, 111, 80, 0.09);
+  --semantic-negative: #B83A3A;
+  --semantic-negative-bg: rgba(184, 58, 58, 0.09);
+  --semantic-warning: #A66D1F;
+  --semantic-warning-bg: rgba(166, 109, 31, 0.10);
+
+  /* 图表专用色阶（最多 4 色，主系列固定为强调色） */
+  --chart-1: #B8502D;            /* 主曲线 / 核心指标 */
+  --chart-2: #2E4057;            /* 对比基准 / 去年同期 */
+  --chart-3: #8C8A85;            /* 行业均值 / 次要构成 */
+  --chart-4: #D4B499;            /* 辅助补充项 */
+  --chart-grid: rgba(24, 24, 27, 0.06);
+
+  /* 2. 字体与排版 (Typography Tokens) */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --text-hero: clamp(2rem, 4vw, 3.25rem);        /* 32px–52px 封面核心结论 */
+  --text-h1: clamp(1.5rem, 2.4vw, 2rem);         /* 24px–32px 章节大标题 */
+  --text-h2: 1.25rem;                            /* 20px 模块/项目标题 */
+  --text-kpi: clamp(1.75rem, 2.6vw, 2.5rem);     /* 28px–40px KPI 核心大数字 */
+  --text-body: 0.9375rem;                        /* 15px 正文 */
+  --text-caption: 0.8125rem;                     /* 13px 卡片说明、图表注脚 */
+  --text-micro: 0.75rem;                         /* 12px 元信息标签、胶囊 */
+
+  --leading-tight: 1.18;
+  --leading-snug: 1.35;
+  --leading-body: 1.7;
+
+  /* 3. 间距、圆角与阴影 (Layout & Surface) */
+  --container-max: 1120px;
+  --section-gap: clamp(3.5rem, 6vw, 5.5rem);     /* 模块间大呼吸感留白 */
+  --card-padding: 1.5rem;                        /* 24px */
+  --grid-gap: 1.25rem;                           /* 20px */
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.03), 0 6px 20px rgba(24, 24, 27, 0.03);
+  --shadow-hover: 0 4px 12px rgba(24, 24, 27, 0.06), 0 14px 32px rgba(24, 24, 27, 0.05);
+
+  /* 4. 动效规范 (Motion Tokens) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-reveal: 520ms;
+}
+
+/* 强制所有数字等宽对齐 */
+.kpi-value, .num, table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 打印 / 一键导出 PDF 防分页错位规范 */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm 14mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #FAF8F5 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .report-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16pt !important;
+  }
+  .page-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+  .card, .kpi-card, .chart-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+
+/* ==========================================================================
+   Style B: 高管暗夜 · 经营驾驶舱风 (Executive Obsidian)
+   适用对象：电商 / 门店 / 业务负责人 / 创始人年度经营复盘
+   ========================================================================== */
+
+:root[data-theme="executive-dark"] {
+  /* 1. 色彩系统 (Color Tokens) */
+  --bg-canvas: #0B0D10;          /* 深黑曜石底 */
+  --bg-surface: #13161B;         /* 碳灰卡片层 */
+  --bg-subtle: #181C23;          /* 次级槽位、表头、胶囊底 */
+  --bg-elevated: #1D222B;        /* 悬停/高亮层 */
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --text-primary: #F4F4F5;       /* 瓷白：主标题、核心数字 */
+  --text-secondary: #A1A1AA;     /* 冷银灰：正文说明 */
+  --text-muted: #63666F;         /* 石板灰：坐标轴、元信息 */
+
+  /* 唯一强调色：香槟流金 (Champagne Gold) */
+  --accent-primary: #D4A853;
+  --accent-hover: #E2BA6A;
+  --accent-soft: rgba(212, 168, 83, 0.12);
+  --accent-border: rgba(212, 168, 83, 0.34);
+
+  /* 正负语义色（暗底清晰可读、克制不刺眼） */
+  --semantic-positive: #34D399;
+  --semantic-positive-bg: rgba(52, 211, 153, 0.12);
+  --semantic-negative: #F87171;
+  --semantic-negative-bg: rgba(248, 113, 113, 0.12);
+  --semantic-warning: #FBBF24;
+  --semantic-warning-bg: rgba(251, 191, 36, 0.12);
+
+  /* 图表专用色阶 */
+  --chart-1: #D4A853;            /* 主经营指标（GMV/利润） */
+  --chart-2: #64748B;            /* 去年同期 / 目标基线 */
+  --chart-3: #38BDF8;            /* 效率/履约辅助指标（极克制使用） */
+  --chart-4: #3F3F46;            /* 次要占比 */
+  --chart-grid: rgba(255, 255, 255, 0.06);
+
+  /* 2. 字体与排版 (Typography Tokens) */
+  --font-display: "Inter", "PingFang SC", "Helvetica Neue", -apple-system, sans-serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --text-hero: clamp(2rem, 4.2vw, 3.375rem);     /* 32px–54px 封面年度经营总论 */
+  --text-h1: clamp(1.5rem, 2.2vw, 1.875rem);     /* 24px–30px 章节标题 */
+  --text-h2: 1.1875rem;                          /* 19px 卡片标题 */
+  --text-kpi: clamp(1.875rem, 2.8vw, 2.625rem);  /* 30px–42px 核心经营大数字 */
+  --text-body: 0.9375rem;                        /* 15px 正文 */
+  --text-caption: 0.8125rem;                     /* 13px 图表注脚 */
+  --text-micro: 0.72rem;                         /* 11.5px 仪表盘标签（大写+0.08em字距） */
+
+  --leading-tight: 1.14;
+  --leading-snug: 1.32;
+  --leading-body: 1.65;
+
+  /* 3. 间距、圆角与阴影 */
+  --container-max: 1180px;
+  --section-gap: clamp(3rem, 5.5vw, 4.75rem);
+  --card-padding: 1.5rem;
+  --grid-gap: 1.125rem;                          /* 18px 紧凑精密 Bento 间距 */
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: var(--highlight-top), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: var(--highlight-top), 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* 4. 动效规范 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-reveal: 480ms;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm 12mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root[data-theme="executive-dark"] body {
+    background: #0B0D10 !important;
+    color: #F4F4F5 !important;
+  }
+}
+
+
+/* ==========================================================================
+   Year-End Report Studio · Core Layout, Components & Dual-Theme Craft
+   Strictly consumes official CSS variables from tokens-style-a & tokens-style-b
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  overflow-x: clip;
+  transition: background-color var(--dur-base) var(--ease-out-expo),
+              color var(--dur-base) var(--ease-out-expo);
+}
+
+/* Style B: 顶部 6% 香槟暖金极弱微光（严格对应视觉规范） */
+:root[data-theme="executive-dark"] body {
+  background-image: radial-gradient(
+    ellipse 76% 34% at 50% -6%,
+    rgba(212, 168, 83, 0.06),
+    transparent 72%
+  );
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+/* 锁定状态隐藏正文，防止任何闪烁或打印泄漏 */
+body.is-locked .report-shell,
+body.is-locked .floating-toolbar,
+body.is-locked .reading-progress {
+  display: none !important;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Top Reading Progress Bar (2px)
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress__bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-primary);
+  transform-origin: left center;
+  transition: width 80ms linear;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Minimalist Toolbar (Top-Right, .no-print)
+   -------------------------------------------------------------------------- */
+.floating-toolbar {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:root[data-theme="warm-editorial"] .floating-toolbar {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme="executive-dark"] .floating-toolbar {
+  background-color: rgba(19, 22, 27, 0.88);
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out-expo),
+              color var(--dur-fast) var(--ease-out-expo),
+              border-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.toolbar-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.toolbar-btn--primary {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+}
+
+.toolbar-btn--primary:hover {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+:root[data-theme="executive-dark"] .toolbar-btn--primary:hover {
+  color: #0B0D10;
+}
+
+.toolbar-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--border-hairline);
+  margin: 0 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Password Lock Overlay
+   -------------------------------------------------------------------------- */
+.lock-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lock-screen[hidden] {
+  display: none;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+:root[data-theme="warm-editorial"] .lock-card {
+  border-top: 2px solid var(--accent-primary);
+}
+
+:root[data-theme="executive-dark"] .lock-card {
+  border-top: 1px solid var(--accent-border);
+}
+
+.lock-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 16px;
+}
+
+.lock-card__meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lock-card__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+:root[data-theme="executive-dark"] .lock-card__title {
+  letter-spacing: -0.025em;
+}
+
+.lock-card__subtitle {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lock-input-wrap {
+  position: relative;
+}
+
+.lock-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  letter-spacing: 0.06em;
+  transition: border-color var(--dur-fast) var(--ease-out-expo),
+              background-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.lock-input:focus,
+.lock-input:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background-color: var(--bg-surface);
+}
+
+.lock-submit {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color var(--dur-fast) var(--ease-out-expo),
+              transform var(--dur-fast) var(--ease-out-expo);
+}
+
+:root[data-theme="executive-dark"] .lock-submit {
+  color: #0B0D10;
+}
+
+.lock-submit:hover {
+  background-color: var(--accent-hover);
+}
+
+.lock-submit:active {
+  transform: translateY(1px);
+}
+
+.lock-feedback {
+  min-height: 20px;
+  font-size: var(--text-micro);
+  color: var(--semantic-negative);
+  margin-top: 2px;
+}
+
+.lock-demo-hint {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.lock-hint {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Main Container & Section Rhythm
+   -------------------------------------------------------------------------- */
+.report-shell {
+  width: 100%;
+  max-width: calc(var(--container-max) + 96px);
+  margin: 0 auto;
+  padding: 0 48px 56px;
+}
+
+.report-section {
+  padding-top: var(--section-gap);
+}
+
+.section-header {
+  margin-bottom: 28px;
+  max-width: 820px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background-color: var(--accent-primary);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+:root[data-theme="warm-editorial"] .section-title {
+  letter-spacing: -0.015em;
+}
+
+:root[data-theme="executive-dark"] .section-title {
+  letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+  margin-top: 8px;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+}
+
+/* 12-column CSS Grid */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.col-span-12 { grid-column: span 12; min-width: 0; }
+.col-span-8  { grid-column: span 8; min-width: 0; }
+.col-span-6  { grid-column: span 6; min-width: 0; }
+.col-span-4  { grid-column: span 4; min-width: 0; }
+.col-span-3  { grid-column: span 3; min-width: 0; }
+
+/* --------------------------------------------------------------------------
+   Base Card & Style A / Style B Hover Differentiation
+   -------------------------------------------------------------------------- */
+.card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-base) var(--ease-out-expo),
+              transform var(--dur-base) var(--ease-out-expo),
+              box-shadow var(--dur-base) var(--ease-out-expo),
+              background-color var(--dur-base) var(--ease-out-expo);
+  overflow: hidden;
+}
+
+/* Style A: 边框加深 + 极轻上浮 -2px + 柔阴影 */
+:root[data-theme="warm-editorial"] .interactive-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Style B: 边框亮度提升 + 光标跟随径向微光 */
+:root[data-theme="executive-dark"] .interactive-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 168, 83, 0.08),
+    transparent 65%
+  );
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+  z-index: 0;
+}
+
+:root[data-theme="executive-dark"] .interactive-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+:root[data-theme="executive-dark"] .interactive-card:hover::before {
+  opacity: 1;
+}
+
+.interactive-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Module 1: Executive Cover & Headline (78vh - 85vh Desktop)
+   -------------------------------------------------------------------------- */
+.cover-section {
+  padding-top: clamp(4.5rem, 8vh, 6.25rem);
+  padding-bottom: clamp(2.5rem, 4.5vh, 3.75rem);
+  min-height: 81vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.cover-top-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: clamp(2.25rem, 5vh, 4rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+:root[data-theme="warm-editorial"] .cover-top-rule {
+  border-top: 2px solid var(--text-primary);
+  padding-top: 14px;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.cover-meta__badge {
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cover-meta__sep {
+  opacity: 0.45;
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: end;
+  margin: auto 0;
+}
+
+.cover-main {
+  grid-column: span 8;
+  min-width: 0;
+}
+
+.cover-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  margin-bottom: 22px;
+  max-width: 100%;
+}
+
+:root[data-theme="warm-editorial"] .cover-headline {
+  letter-spacing: -0.02em;
+}
+
+:root[data-theme="executive-dark"] .cover-headline {
+  letter-spacing: -0.03em;
+}
+
+.cover-headline__highlight {
+  color: var(--accent-primary);
+  position: relative;
+  display: inline;
+}
+
+:root[data-theme="warm-editorial"] .cover-headline__highlight {
+  box-shadow: inset 0 -0.14em 0 var(--accent-soft);
+  padding-bottom: 0.03em;
+}
+
+.cover-subtitle {
+  font-size: clamp(0.95rem, 1.25vw, 1.0625rem);
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 42em;
+  margin-bottom: 32px;
+}
+
+.cover-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.anchor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color var(--dur-fast) var(--ease-out-expo),
+              color var(--dur-fast) var(--ease-out-expo),
+              background-color var(--dur-fast) var(--ease-out-expo),
+              transform var(--dur-fast) var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anchor-pill:hover {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent-primary);
+    transform: translateY(-1px);
+  }
+
+  .anchor-pill:hover .anchor-pill__idx {
+    color: var(--accent-primary);
+  }
+}
+
+.anchor-pill:active,
+.anchor-pill.is-active {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.anchor-pill__idx {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.anchor-pill:active .anchor-pill__idx,
+.anchor-pill.is-active .anchor-pill__idx {
+  color: var(--accent-primary);
+}
+
+/* Cover Right 4-Column Summary Panel */
+.cover-aside {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.cover-panel {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="warm-editorial"] .cover-panel {
+  border-left: 2px solid var(--accent-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+:root[data-theme="executive-dark"] .cover-panel {
+  border-top: 1px solid var(--accent-border);
+}
+
+.cover-panel__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.cover-panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.cover-panel__title {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cover-panel__score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cover-panel__score-val {
+  font-family: var(--font-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cover-panel__score-unit {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.cover-panel__score-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.judgment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.judgment-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: var(--text-caption);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.judgment-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.cover-scroll-cue {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   Module 2: KPI Bento Grid (4 Columns + SVG Sparkline)
+   -------------------------------------------------------------------------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: var(--card-padding);
+}
+
+/* Layer 1: Metric name + YoY semantic pill */
+.kpi-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-card__name {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-pill--positive {
+  color: var(--semantic-positive);
+  background-color: var(--semantic-positive-bg);
+}
+
+.delta-pill--negative {
+  color: var(--semantic-negative);
+  background-color: var(--semantic-negative-bg);
+}
+
+.delta-pill--warning {
+  color: var(--semantic-warning);
+  background-color: var(--semantic-warning-bg);
+}
+
+.delta-pill--neutral {
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+}
+
+/* Layer 2: Big tabular number + separated 55% unit */
+.kpi-card__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1.08;
+}
+
+.kpi-card__prefix {
+  font-family: var(--font-mono);
+  font-size: calc(var(--text-kpi) * 0.55);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: var(--text-kpi);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="warm-editorial"] .kpi-value {
+  font-family: var(--font-sans);
+}
+
+.kpi-card__unit {
+  font-size: calc(var(--text-kpi) * 0.48);
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* Layer 3: 36px SVG Sparkline */
+.kpi-card__spark {
+  height: 36px;
+  width: 100%;
+  position: relative;
+}
+
+.kpi-card__spark svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+
+/* Layer 4: Footnote (+ Style B 2px progress bar) */
+.kpi-card__foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.kpi-card__footnote {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-progress {
+  display: none;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-hairline);
+  margin-top: 9px;
+  overflow: hidden;
+}
+
+.kpi-progress__fill {
+  height: 100%;
+  background-color: var(--accent-primary);
+  border-radius: var(--radius-pill);
+}
+
+:root[data-theme="executive-dark"] .kpi-progress {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Module 3: Key Initiatives (Left 1/3 Anchor + Right 2/3 STAR Breakdown)
+   -------------------------------------------------------------------------- */
+.project-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.project-card {
+  padding: 28px;
+}
+
+.project-card__layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.project-card__anchor {
+  grid-column: span 4;
+  min-width: 0;
+  padding-right: 20px;
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card__index {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.project-card__metric-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.project-card__metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__metric-label {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.project-card__body {
+  grid-column: span 8;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-block {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.project-block__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.project-block__text {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.project-actions li {
+  position: relative;
+  padding-left: 16px;
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.project-actions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+}
+
+.project-asset {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border-left: 2px solid var(--accent-primary);
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Collapsible Evidence Drawer (Collapsed by default) */
+.project-card__footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.evidence-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.evidence-toggle:hover {
+  color: var(--accent-primary);
+}
+
+.evidence-toggle__icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.evidence-toggle[aria-expanded="true"] .evidence-toggle__icon {
+  transform: rotate(180deg);
+}
+
+.evidence-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-out-expo);
+}
+
+.evidence-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.evidence-drawer__inner {
+  overflow: hidden;
+}
+
+.evidence-content {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+}
+
+.evidence-summary {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.evidence-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.evidence-metric {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.evidence-metric__val {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-metric__label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.evidence-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 1px solid var(--border-strong);
+  padding-left: 16px;
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 10px;
+  font-size: var(--text-caption);
+  position: relative;
+}
+
+.milestone-row::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+}
+
+.milestone-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.milestone-event {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Module 4: Data Storytelling (Main 8 Cols + Aux 4 Cols + 3 Key Takeaways)
+   -------------------------------------------------------------------------- */
+.chart-card {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.chart-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.chart-card__sub {
+  margin-top: 4px;
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+}
+
+/* Segmented Control */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  gap: 2px;
+}
+
+.segmented-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out-expo),
+              color var(--dur-fast) var(--ease-out-expo),
+              box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+
+.segmented-btn:hover {
+  color: var(--text-primary);
+}
+
+.segmented-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="executive-dark"] .segmented-btn.is-active {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--accent-border);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: var(--text-micro);
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+.legend-swatch--dashed {
+  height: 0;
+  border-top: 2px dashed;
+  background: none !important;
+}
+
+.main-chart-stage {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+}
+
+.main-chart-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.chart-callout {
+  transition: opacity 160ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.chart-callout.is-dimmed {
+  opacity: 0.15;
+}
+
+/* Auxiliary 4-Col Breakdown Chart */
+.aux-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 18px;
+}
+
+.aux-total__label {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.aux-total__val {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.aux-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: center;
+}
+
+.aux-row {
+  cursor: default;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.aux-row:hover {
+  background-color: var(--bg-subtle);
+}
+
+.aux-row__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.aux-row__name {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.aux-row__val {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aux-row__share {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.aux-row__track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.aux-row__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--chart-3);
+  transition: width 600ms var(--ease-out-expo);
+}
+
+.aux-row--highlight .aux-row__fill {
+  background-color: var(--chart-1);
+}
+
+.aux-row__note {
+  margin-top: 5px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 3 Key Takeaways Strip */
+.takeaways-grid {
+  margin-top: var(--grid-gap);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.takeaway-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.takeaway-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.takeaway-card__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.takeaway-card__metric {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.takeaway-card__text {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* High-Craft Floating Chart Tooltip */
+.chart-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  min-width: 170px;
+  max-width: 260px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 140ms var(--ease-out-expo);
+}
+
+:root[data-theme="warm-editorial"] .chart-tooltip {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme="executive-dark"] .chart-tooltip {
+  background-color: rgba(24, 28, 35, 0.94);
+}
+
+.chart-tooltip.is-visible {
+  opacity: 1;
+}
+
+.chart-tooltip__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.chart-tooltip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: var(--text-micro);
+}
+
+.chart-tooltip__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.chart-tooltip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart-tooltip__val {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Module 5: Retrospective (Keep / Fix) + 2027 Q1-Q4 Roadmap
+   -------------------------------------------------------------------------- */
+.retro-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-bottom: 32px;
+}
+
+.retro-card {
+  padding: 26px 28px;
+}
+
+.retro-card--keep {
+  border-top: 2px solid var(--semantic-positive);
+}
+
+.retro-card--fix {
+  border-top: 2px solid var(--semantic-warning);
+}
+
+.retro-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.retro-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.retro-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.retro-badge--keep {
+  color: var(--semantic-positive);
+  background-color: var(--semantic-positive-bg);
+}
+
+.retro-badge--fix {
+  color: var(--semantic-warning);
+  background-color: var(--semantic-warning-bg);
+}
+
+.retro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.retro-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.retro-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.retro-item__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.retro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.retro-dot--keep { background-color: var(--semantic-positive); }
+.retro-dot--fix  { background-color: var(--semantic-warning); }
+
+.retro-item__detail {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.62;
+  padding-left: 16px;
+}
+
+.fix-meta {
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-caption);
+  line-height: 1.58;
+}
+
+.fix-meta__row {
+  color: var(--text-secondary);
+}
+
+.fix-meta__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.fix-meta__tag--sol {
+  color: var(--accent-primary);
+}
+
+/* 2027 Q1-Q4 Horizontal Timeline */
+.roadmap-panel {
+  padding: 28px;
+}
+
+.roadmap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.roadmap-head__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.roadmap-head__sub {
+  font-size: var(--text-caption);
+  color: var(--text-muted);
+}
+
+.roadmap-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* 顶部 1px 水平连线串联 Q1-Q4 节点 */
+.roadmap-track::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background-color: var(--border-strong);
+  z-index: 0;
+}
+
+.quarter-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.quarter-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-surface);
+  padding-right: 12px;
+  width: fit-content;
+}
+
+.quarter-node__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  background-color: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.quarter-col:first-child .quarter-node__dot {
+  background-color: var(--accent-primary);
+}
+
+.quarter-node__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.06em;
+}
+
+.quarter-node__theme {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.quarter-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.quarter-card__goal {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.quarter-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quarter-milestones li {
+  position: relative;
+  padding-left: 13px;
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.quarter-milestones li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.quarter-support {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Module 6: Closing & Next Step (45vh - 50vh Minimalist Breathing Room)
+   -------------------------------------------------------------------------- */
+.closing-section {
+  min-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(4rem, 7vw, 6rem);
+  padding-bottom: 24px;
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.closing-hero {
+  max-width: 760px;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+
+.closing-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+:root[data-theme="executive-dark"] .closing-heading {
+  letter-spacing: -0.03em;
+}
+
+.closing-commitment {
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.closing-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.closing-contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.qr-placeholder {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.closing-contact__name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.closing-contact__role {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.closing-contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.closing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.closing-note {
+  font-size: var(--text-micro);
+  color: var(--text-muted);
+}
+
+.closing-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-primary);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out-expo),
+              color var(--dur-fast) var(--ease-out-expo);
+}
+
+.closing-print-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.closing-print-btn:hover {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+:root[data-theme="executive-dark"] .closing-print-btn:hover {
+  color: #0B0D10;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Motion (IntersectionObserver + 60ms Stagger)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-reveal) var(--ease-out-expo),
+              transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: var(--stagger, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints: Tablet (768-1023px) & Mobile (<=767px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .report-shell {
+    padding: 0 28px 48px;
+  }
+
+  .cover-section {
+    min-height: auto;
+    padding-top: 84px;
+  }
+
+  .cover-main,
+  .cover-aside {
+    grid-column: span 12;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card__anchor {
+    grid-column: span 12;
+    padding-right: 0;
+    padding-bottom: 18px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .project-card__body {
+    grid-column: span 12;
+  }
+
+  .col-span-8,
+  .col-span-4 {
+    grid-column: span 12;
+  }
+
+  .takeaways-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .retro-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roadmap-track::before {
+    display: none;
+  }
+
+  .evidence-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .report-shell {
+    padding: 0 16px 40px;
+  }
+
+  .floating-toolbar {
+    top: 10px;
+    right: 12px;
+    left: 12px;
+    justify-content: space-between;
+    padding: 4px 6px;
+  }
+
+  .toolbar-btn {
+    padding: 0 9px;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+  .toolbar-btn__hide-sm,
+  .floating-toolbar .toolbar-divider {
+    display: none;
+  }
+
+  .cover-section {
+    padding-top: 66px;
+    padding-bottom: 32px;
+  }
+
+  .cover-top-rule {
+    margin-bottom: 24px;
+  }
+
+  .cover-headline {
+    margin-bottom: 16px;
+  }
+
+  .cover-subtitle {
+    margin-bottom: 22px;
+  }
+
+  .cover-panel {
+    padding: 18px;
+  }
+
+  .cover-scroll-cue {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .kpi-card__head {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kpi-value {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+  }
+
+  .kpi-card__unit {
+    font-size: 0.78rem;
+  }
+
+  .kpi-card__prefix {
+    font-size: 0.85rem;
+  }
+
+  .project-card {
+    padding: 18px;
+  }
+
+  .project-block {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .chart-card {
+    padding: 18px 16px;
+  }
+
+  .main-chart-stage {
+    min-height: 240px;
+  }
+
+  .segmented-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .segmented-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+  }
+
+  .retro-card,
+  .roadmap-panel {
+    padding: 18px;
+  }
+
+  .roadmap-track {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .closing-section {
+    min-height: auto;
+    padding-top: 44px;
+  }
+
+  .closing-band {
+    padding: 18px;
+    align-items: flex-start;
+  }
+
+  .closing-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .evidence-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Accessibility Fallback
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Year-End Report Studio · Print & PDF Export Perfection (A4 Landscape)
+   ========================================================================== */
+
+@media print {
+  html {
+    font-size: 13.5px;
+  }
+
+  body {
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .floating-toolbar,
+  .reading-progress,
+  .chart-tooltip,
+  .cover-scroll-cue,
+  .lock-screen {
+    display: none !important;
+  }
+
+  /* 强制所有滚动入场动效在打印态静止并 100% 可见 */
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .interactive-card::before {
+    display: none !important;
+  }
+
+  .report-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .report-section {
+    padding-top: 8pt !important;
+    margin-bottom: 12pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Page 1: Cover */
+  .cover-section {
+    min-height: auto !important;
+    padding-top: 6pt !important;
+    padding-bottom: 16pt !important;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .cover-top-rule {
+    margin-bottom: 22pt !important;
+  }
+
+  .cover-grid {
+    gap: 18pt !important;
+  }
+
+  .cover-main {
+    grid-column: span 8 !important;
+  }
+
+  .cover-aside {
+    grid-column: span 4 !important;
+  }
+
+  .cover-anchors {
+    display: none !important;
+  }
+
+  .section-header {
+    margin-bottom: 14pt !important;
+  }
+
+  /* KPI Grid: 4 列并排不换行 */
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .kpi-card {
+    padding: 12pt !important;
+    gap: 8pt !important;
+  }
+
+  /* Projects: 保持每卡完整不截断 */
+  .project-stack {
+    gap: 10pt !important;
+  }
+
+  .project-card {
+    padding: 13pt 16pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .project-card__layout {
+    gap: 14pt !important;
+  }
+
+  .project-card__anchor {
+    grid-column: span 4 !important;
+    gap: 8pt !important;
+  }
+
+  .project-card__body {
+    grid-column: span 8 !important;
+    gap: 8pt !important;
+  }
+
+  .project-card__footer {
+    display: none !important;
+  }
+
+  /* Charts: 8:4 双图 + 3 条洞察紧凑共处单页 A4 横幅 */
+  .col-span-8 {
+    grid-column: span 8 !important;
+  }
+
+  .col-span-4 {
+    grid-column: span 4 !important;
+  }
+
+  .chart-card {
+    padding: 14pt 16pt !important;
+  }
+
+  .segmented-control {
+    display: none !important;
+  }
+
+  .main-chart-stage {
+    min-height: 205px !important;
+  }
+
+  .takeaways-grid {
+    margin-top: 10pt !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .takeaway-card {
+    padding: 10pt 12pt !important;
+  }
+
+  /* Retrospective + Roadmap: 干净同页展示 */
+  .retro-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+    margin-bottom: 12pt !important;
+  }
+
+  .retro-card {
+    padding: 12pt 14pt !important;
+  }
+
+  .retro-card__head {
+    margin-bottom: 10pt !important;
+  }
+
+  .retro-list {
+    gap: 8pt !important;
+  }
+
+  .retro-item {
+    padding-bottom: 8pt !important;
+  }
+
+  .roadmap-panel {
+    padding: 12pt 14pt !important;
+  }
+
+  .roadmap-head {
+    margin-bottom: 12pt !important;
+  }
+
+  .roadmap-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10pt !important;
+  }
+
+  .quarter-card {
+    padding: 10pt !important;
+    gap: 8pt !important;
+  }
+
+  /* Closing */
+  .closing-section {
+    min-height: auto !important;
+    margin-top: 0 !important;
+    padding-top: 28pt !important;
+    border-top: none !important;
+  }
+
+  .closing-print-btn {
+    display: none !important;
+  }
+
+  .card,
+  .kpi-card,
+  .chart-card,
+  .project-card,
+  .retro-card,
+  .roadmap-panel,
+  .takeaway-card,
+  .cover-panel,
+  .closing-band {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+  </style>
+</head>
+<body class="is-locked">
+  <!-- Top 2px Reading Progress Bar -->
+  <div class="reading-progress no-print" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Top-Right Floating Minimalist Toolbar -->
+  <div class="floating-toolbar no-print" id="floating-toolbar" role="toolbar" aria-label="报告演示工具栏"></div>
+
+  <!-- Optional Access Lock Gate -->
+  <section class="lock-screen no-print" id="lock-screen" aria-label="报告访问口令验证" hidden></section>
+
+  <!-- Main Single-File Executive Report -->
+  <main class="report-shell" id="report-shell">
+    <!-- Module 1: Executive Cover & Headline -->
+    <section class="report-section cover-section" id="sec-cover" aria-label="封面与年度核心结论"></section>
+
+    <!-- Module 2: KPI Bento Cards + SVG Sparklines -->
+    <section class="report-section page-break-before" id="sec-kpi" aria-label="核心指标总览"></section>
+
+    <!-- Module 3: Key Initiatives (STAR Cards + Collapsible Evidence) -->
+    <section class="report-section page-break-before" id="sec-projects" aria-label="核心项目拆解"></section>
+
+    <!-- Module 4: Data Storytelling (8+4 Dual Charts + 3 Key Takeaways) -->
+    <section class="report-section page-break-before" id="sec-charts" aria-label="数据趋势与归因分析"></section>
+
+    <!-- Module 5: Retrospective (Keep / Fix) + 2027 Q1-Q4 Roadmap -->
+    <section class="report-section page-break-before" id="sec-retro" aria-label="坦诚复盘与2027路线图"></section>
+
+    <!-- Module 6: Closing & Next Step -->
+    <section class="report-section closing-section page-break-before" id="sec-closing" aria-label="致谢与行动页"></section>
+  </main>
+
+  <!-- Shared High-Craft Floating Chart Tooltip -->
+  <div class="chart-tooltip no-print" id="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+window.REPORT_DATA = {
+  "meta": {
+    "docTitle": "2026 年度经营复盘 · 多门店即时零售（高管暗夜风）",
+    "badgeText": "2026 EXECUTIVE REVIEW",
+    "reportYear": "2026",
+    "nextYear": "2027",
+    "author": "沈明轩（化名）",
+    "role": "华东区经营负责人",
+    "department": "青禾优选 · 42 家直营与联营门店",
+    "period": "2026.01 – 2026.12",
+    "reportDate": "2026.12"
+  },
+  "theme": {
+    "default": "executive-dark",
+    "allowSwitch": true
+  },
+  "accessLock": {
+    "enabled": true,
+    "passwordSha256": "4532e0648a7c73c92f6871b77a7628aa163cca80e90695c8028a9266995645f4",
+    "title": "华东区 2026 年度经营复盘",
+    "subtitle": "本经营驾驶舱含多门店毛利、履约成本与人效核算数据，请输入内部访问口令进入。",
+    "placeholder": "请输入内部访问口令",
+    "hint": "本地加密保护 · 离线安全查阅",
+    "demoHint": "演示体验口令：2026-REVIEW"
+  },
+  "cover": {
+    "headlinePrefix": "42 店全年 GMV 突破 ",
+    "headlineHighlight": "¥1.86 亿",
+    "headlineSuffix": "，毛利与履约效率双位数跃升",
+    "subtitle": "面对 2026 年行业客单承压与即时配送运力波动，区域坚持「高毛利鲜食结构升级 + 运力分层降本 + 尾部门店精准止血」，带动区域经营净利润同比增长 41.2%。",
+    "anchors": [
+      {
+        "index": "01",
+        "label": "经营仪表盘",
+        "target": "sec-kpi"
+      },
+      {
+        "index": "02",
+        "label": "核心硬仗",
+        "target": "sec-projects"
+      },
+      {
+        "index": "03",
+        "label": "趋势与门店分层",
+        "target": "sec-charts"
+      },
+      {
+        "index": "04",
+        "label": "2027 路线图",
+        "target": "sec-retro"
+      }
+    ],
+    "summaryPanel": {
+      "eyebrow": "BOARD SCORECARD",
+      "title": "区域年度经营健康度",
+      "scoreValue": "109.4",
+      "scoreUnit": "%",
+      "scoreLabel": "年度 EBITDA 目标达成率",
+      "judgments": [
+        {
+          "tag": "利润剪刀差",
+          "text": "综合毛利率提升 +2.7pp 至 29.4%，单均履约成本压降 ¥1.18。"
+        },
+        {
+          "tag": "门店健康度",
+          "text": "盈利门店由 31 家扩至 38 家，尾部门店亏损额同比收窄 64%。"
+        },
+        {
+          "tag": "现金流稳健",
+          "text": "生鲜报损率降至 2.1%，库存周转天数由 14.8 天压缩至 10.6 天。"
+        }
+      ]
+    }
+  },
+  "kpiSection": {
+    "eyebrow": "01 · EXECUTIVE DASHBOARD",
+    "conclusionTitle": "营收、毛利、履约与人效四维同步突破，区域正式迈入高质量盈利周期",
+    "subtitle": "42 家在营门店全口径核算（2026.01–12），所有经营指标均已剔除一次性补贴干扰。",
+    "items": [
+      {
+        "name": "区域年度总 GMV",
+        "prefix": "¥",
+        "value": 1.86,
+        "decimals": 2,
+        "unit": "亿",
+        "deltaText": "▲ +24.8% YoY",
+        "deltaTone": "positive",
+        "sparkline": [
+          {
+            "label": "1月",
+            "value": 1280
+          },
+          {
+            "label": "2月",
+            "value": 1210
+          },
+          {
+            "label": "3月",
+            "value": 1390
+          },
+          {
+            "label": "4月",
+            "value": 1440
+          },
+          {
+            "label": "5月",
+            "value": 1520
+          },
+          {
+            "label": "6月",
+            "value": 1580
+          },
+          {
+            "label": "7月",
+            "value": 1610
+          },
+          {
+            "label": "8月",
+            "value": 1670
+          },
+          {
+            "label": "9月",
+            "value": 1690
+          },
+          {
+            "label": "10月",
+            "value": 1710
+          },
+          {
+            "label": "11月",
+            "value": 1730
+          },
+          {
+            "label": "12月",
+            "value": 1770
+          }
+        ],
+        "sparklineUnit": "万",
+        "footnote": "年度目标 ¥1.72 亿 · 达成率 108.1%",
+        "progress": 100
+      },
+      {
+        "name": "综合经营毛利率",
+        "prefix": "",
+        "value": 29.4,
+        "decimals": 1,
+        "unit": "%",
+        "deltaText": "▲ +2.7pp YoY",
+        "deltaTone": "positive",
+        "sparkline": [
+          {
+            "label": "1月",
+            "value": 26.8
+          },
+          {
+            "label": "2月",
+            "value": 27
+          },
+          {
+            "label": "3月",
+            "value": 27.4
+          },
+          {
+            "label": "4月",
+            "value": 27.9
+          },
+          {
+            "label": "5月",
+            "value": 28.3
+          },
+          {
+            "label": "6月",
+            "value": 28.7
+          },
+          {
+            "label": "7月",
+            "value": 29
+          },
+          {
+            "label": "8月",
+            "value": 29.4
+          },
+          {
+            "label": "9月",
+            "value": 29.8
+          },
+          {
+            "label": "10月",
+            "value": 30.1
+          },
+          {
+            "label": "11月",
+            "value": 30.4
+          },
+          {
+            "label": "12月",
+            "value": 30.6
+          }
+        ],
+        "sparklineUnit": "%",
+        "footnote": "目标 28.0% · 鲜食与自有品牌占比 36%",
+        "progress": 98
+      },
+      {
+        "name": "单均履约配送成本",
+        "prefix": "¥",
+        "value": 5.42,
+        "decimals": 2,
+        "unit": "/单",
+        "deltaText": "▼ -17.9% 降本",
+        "deltaTone": "positive",
+        "sparkline": [
+          {
+            "label": "1月",
+            "value": 6.62
+          },
+          {
+            "label": "2月",
+            "value": 6.48
+          },
+          {
+            "label": "3月",
+            "value": 6.25
+          },
+          {
+            "label": "4月",
+            "value": 6.08
+          },
+          {
+            "label": "5月",
+            "value": 5.89
+          },
+          {
+            "label": "6月",
+            "value": 5.71
+          },
+          {
+            "label": "7月",
+            "value": 5.48
+          },
+          {
+            "label": "8月",
+            "value": 5.34
+          },
+          {
+            "label": "9月",
+            "value": 5.26
+          },
+          {
+            "label": "10月",
+            "value": 5.19
+          },
+          {
+            "label": "11月",
+            "value": 5.12
+          },
+          {
+            "label": "12月",
+            "value": 5.08
+          }
+        ],
+        "sparklineUnit": "元",
+        "footnote": "准时率 98.4%（+1.9pp）· 节费 ¥348 万",
+        "progress": 94
+      },
+      {
+        "name": "门店月均人效",
+        "prefix": "¥",
+        "value": 14.8,
+        "decimals": 1,
+        "unit": "万/人",
+        "deltaText": "▲ +19.3% YoY",
+        "deltaTone": "positive",
+        "sparkline": [
+          {
+            "label": "1月",
+            "value": 12.2
+          },
+          {
+            "label": "2月",
+            "value": 12.5
+          },
+          {
+            "label": "3月",
+            "value": 13
+          },
+          {
+            "label": "4月",
+            "value": 13.4
+          },
+          {
+            "label": "5月",
+            "value": 13.9
+          },
+          {
+            "label": "6月",
+            "value": 14.2
+          },
+          {
+            "label": "7月",
+            "value": 14.6
+          },
+          {
+            "label": "8月",
+            "value": 15
+          },
+          {
+            "label": "9月",
+            "value": 15.3
+          },
+          {
+            "label": "10月",
+            "value": 15.6
+          },
+          {
+            "label": "11月",
+            "value": 15.9
+          },
+          {
+            "label": "12月",
+            "value": 16.2
+          }
+        ],
+        "sparklineUnit": "万",
+        "footnote": "目标 ¥13.8 万 · 波峰弹性排班覆盖 100%",
+        "progress": 100
+      }
+    ]
+  },
+  "projectsSection": {
+    "eyebrow": "02 · STRATEGIC BATTLES",
+    "conclusionTitle": "三场经营硬仗打通“商品毛利—履约降本—单店盈利”全链路闭环",
+    "subtitle": "聚焦单店 P&L 最敏感的三大成本项与利润杠杆，沉淀可跨区复制的标准化经营系统。",
+    "items": [
+      {
+        "index": "01",
+        "title": "多运力分层调度与时效成本协同治理",
+        "metricValue": "-¥1.18/单",
+        "metricLabel": "单均配送成本直降 17.9%，准时率反升至 98.4%",
+        "roleTag": "总负责人",
+        "context": "年初门店过度依赖单一高价专送运力，午晚高峰溢价频发且远距单亏损严重，履约费率吞噬 31% 毛利。",
+        "actions": [
+          "按距离、时段与客单价切分 4 类订单，上线动态比价发单路由",
+          "高客单与易损生鲜锁定高准时专送，普品平峰切入经济聚合池",
+          "建立单店履约异常周报机制，48 小时闭环高超时商圈运力补位"
+        ],
+        "asset": "沉淀《即时零售运力路由决策表》与单店履约 ROI 监控模型，全年直接增厚经营利润 ¥348 万。",
+        "evidence": {
+          "summary": "覆盖华东 42 店全年 295 万履约订单，7 月全区切入智能路由后，单均履约成本稳定下探至 ¥5.10 区间且超时赔付率减半。",
+          "metrics": [
+            {
+              "label": "单均配送费",
+              "value": "¥6.60 → ¥5.42"
+            },
+            {
+              "label": "30 分钟准时率",
+              "value": "96.5% → 98.4%"
+            },
+            {
+              "label": "超时赔付率",
+              "value": "1.42% → 0.68%"
+            },
+            {
+              "label": "全年节费贡献",
+              "value": "¥348 万"
+            }
+          ],
+          "milestones": [
+            {
+              "date": "2026.03",
+              "event": "完成 42 店商圈距离分布与运力溢价热力图诊断"
+            },
+            {
+              "date": "2026.06",
+              "event": "首批 14 家核心店试点动态分层路由，单均降本 ¥1.05"
+            },
+            {
+              "date": "2026.08",
+              "event": "全区 42 店全面切换，并建立周度运力成本与时效双红线"
+            }
+          ]
+        }
+      },
+      {
+        "index": "02",
+        "title": "自有品牌与高频鲜食毛利结构升级",
+        "metricValue": "+2.7pp",
+        "metricLabel": "综合毛利率跃升至 29.4%（生鲜报损率降至 2.1%）",
+        "roleTag": "业务主导",
+        "context": "标品同质化价格战导致基础品类毛利跌破 19%，门店缺少高粘性差异化商品，客单与复购承压。",
+        "actions": [
+          "淘汰尾部 28% 低动销 SKU，聚焦开发 62 款高频鲜食与自有标品",
+          "上线 AI 销量预测辅助日配补货，压降晚间滞销打折与损耗",
+          "推行“晚间鲜食组合装”连带策略，提升单笔订单毛利额"
+        ],
+        "asset": "跑通自有品牌“选品—试销—淘汰”30 天快反机制，高毛利品类销售占比由 24% 提升至 36%。",
+        "evidence": {
+          "summary": "通过基地直采 + 日配精准订货，自有品牌复购率达 44.6%，成为华东区对抗平台低价竞争的核心护城河。",
+          "metrics": [
+            {
+              "label": "自有品牌占比",
+              "value": "24.1% → 36.4%"
+            },
+            {
+              "label": "生鲜报损率",
+              "value": "3.9% → 2.1%"
+            },
+            {
+              "label": "库存周转天数",
+              "value": "14.8 天 → 10.6 天"
+            },
+            {
+              "label": "毛利额增量",
+              "value": "+¥816 万"
+            }
+          ],
+          "milestones": [
+            {
+              "date": "2026.02",
+              "event": "启动 SKU 瘦身与华东鲜食冷链基地直采签约"
+            },
+            {
+              "date": "2026.05",
+              "event": "首波 30 款自有烘焙与净菜上架，毛利率均值达 38.5%"
+            },
+            {
+              "date": "2026.09",
+              "event": "全区接入动态日配补货建议，生鲜报损连续 4 个月低于 2.2%"
+            }
+          ]
+        }
+      },
+      {
+        "index": "03",
+        "title": "11 家亏损尾部门店诊断与单店扭亏战役",
+        "metricValue": "7/11 扭亏",
+        "metricLabel": "尾部门店整体亏损收窄 64%，盈利店数达 38 家",
+        "roleTag": "专项指挥",
+        "context": "年初 11 家次新与老旧门店持续亏损，单店月均失血 ¥4.2 万，拖累区域整体净利率近 1.8 个百分点。",
+        "actions": [
+          "一店一策拆解房租、排班与商圈渗透，识别 3 类亏损根因",
+          "推行高峰小时工弹性排班 + 拣货动线改造，压降人工费率 3.1pp",
+          "果断缩减 2 家重资产低效店营业面积，重构前置仓坪效"
+        ],
+        "asset": "沉淀《单店 P&L 健康度红黄绿灯诊断模型》，将新店爬坡盈亏平衡周期由 7 个月缩短至 3.8 个月。",
+        "evidence": {
+          "summary": "截至 12 月，11 家重点治理门店中 7 家实现连续 3 个月稳定盈利，剩余 4 家亏损收窄超 55% 并纳入 Q1 最终处置名单。",
+          "metrics": [
+            {
+              "label": "区域盈利门店数",
+              "value": "31 家 → 38 家"
+            },
+            {
+              "label": "尾部门店月均损益",
+              "value": "-¥4.2 万 → -¥1.5 万"
+            },
+            {
+              "label": "平均拣货时长",
+              "value": "4.6 分 → 2.7 分"
+            },
+            {
+              "label": "新店爬坡周期",
+              "value": "7.0 月 → 3.8 月"
+            }
+          ],
+          "milestones": [
+            {
+              "date": "2026.04",
+              "event": "完成 11 家亏损店财务与商圈穿透审计，签下军令状"
+            },
+            {
+              "date": "2026.07",
+              "event": "首批 4 家试点店完成动线与排班重构，当月实现现金流转正"
+            },
+            {
+              "date": "2026.11",
+              "event": "累计 7 家门店连续 3 月盈利，区域整体净利率创历史新高"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chartsSection": {
+    "eyebrow": "03 · PERFORMANCE ANALYTICS",
+    "conclusionTitle": "下半年月均 GMV 站稳 ¥1,700 万台阶，旗舰与核心店贡献 78% 区域经营利润",
+    "subtitle": "切换「全年趋势 / 分季度利润 / 门店层级」查看经营走势与梯队效率差异。",
+    "mainChart": {
+      "title": "华东 42 店经营趋势与盈利拆解",
+      "subtitle": "追踪 2026 月度 GMV 走势与 2025 同期曲线，标注关键效率拐点",
+      "views": [
+        {
+          "id": "gmv-trend",
+          "label": "全年趋势",
+          "type": "line",
+          "unit": "万",
+          "categories": [
+            "1月",
+            "2月",
+            "3月",
+            "4月",
+            "5月",
+            "6月",
+            "7月",
+            "8月",
+            "9月",
+            "10月",
+            "11月",
+            "12月"
+          ],
+          "series": [
+            {
+              "name": "2026 月度 GMV",
+              "colorToken": "chart-1",
+              "values": [
+                1280,
+                1210,
+                1390,
+                1440,
+                1520,
+                1580,
+                1610,
+                1670,
+                1690,
+                1710,
+                1730,
+                1770
+              ]
+            },
+            {
+              "name": "2025 同期 GMV",
+              "colorToken": "chart-2",
+              "dashed": true,
+              "values": [
+                1120,
+                1060,
+                1180,
+                1210,
+                1250,
+                1270,
+                1260,
+                1290,
+                1300,
+                1310,
+                1320,
+                1330
+              ]
+            }
+          ],
+          "callout": {
+            "index": 6,
+            "seriesIndex": 0,
+            "title": "智能运力路由全区上线",
+            "detail": "7 月起淡季不淡，履约成本降至 ¥5.48"
+          }
+        },
+        {
+          "id": "ebitda",
+          "label": "分季度利润",
+          "type": "bar",
+          "unit": "万",
+          "categories": [
+            "2026 Q1",
+            "2026 Q2",
+            "2026 Q3",
+            "2026 Q4"
+          ],
+          "series": [
+            {
+              "name": "2026 经营利润",
+              "colorToken": "chart-1",
+              "values": [
+                248,
+                336,
+                412,
+                468
+              ]
+            },
+            {
+              "name": "2025 同期利润",
+              "colorToken": "chart-2",
+              "values": [
+                196,
+                242,
+                281,
+                318
+              ]
+            }
+          ],
+          "callout": {
+            "index": 3,
+            "seriesIndex": 0,
+            "title": "Q4 经营利润 ¥468 万",
+            "detail": "同比 +47.2%，利润率创年度峰值"
+          }
+        },
+        {
+          "id": "tier-efficiency",
+          "label": "门店层级",
+          "type": "bar",
+          "unit": "万",
+          "categories": [
+            "旗舰店(8家)",
+            "核心店(18家)",
+            "成长店(12家)",
+            "治理店(4家)"
+          ],
+          "series": [
+            {
+              "name": "单店月均 GMV",
+              "colorToken": "chart-1",
+              "values": [
+                58.4,
+                39.2,
+                26.8,
+                17.5
+              ]
+            },
+            {
+              "name": "单店盈亏平衡线",
+              "colorToken": "chart-3",
+              "values": [
+                36,
+                27.5,
+                22,
+                21
+              ]
+            }
+          ],
+          "callout": {
+            "index": 0,
+            "seriesIndex": 0,
+            "title": "旗舰店单店 ¥58.4 万/月",
+            "detail": "超盈亏平衡线 +62.2%"
+          }
+        }
+      ]
+    },
+    "auxChart": {
+      "title": "门店梯队利润贡献",
+      "subtitle": "按 4 类门店层级拆解全年经营利润占比",
+      "unit": "万",
+      "totalLabel": "2026 区域经营利润总额",
+      "totalValue": "¥1,464 万",
+      "items": [
+        {
+          "label": "旗舰标杆店（8 家）",
+          "value": 615,
+          "displayValue": "¥615 万",
+          "share": 42,
+          "note": "单店坪效最高，鲜食毛利占比达 41%",
+          "highlight": true
+        },
+        {
+          "label": "核心成熟店（18 家）",
+          "value": 527,
+          "displayValue": "¥527 万",
+          "share": 36,
+          "note": "现金流稳定器，复购率均值 68%",
+          "highlight": true
+        },
+        {
+          "label": "成长爬坡店（12 家）",
+          "value": 249,
+          "displayValue": "¥249 万",
+          "share": 17,
+          "note": "新开及扭亏转正门店，明年主增量池",
+          "highlight": false
+        },
+        {
+          "label": "深度治理店（4 家）",
+          "value": 73,
+          "displayValue": "¥73 万",
+          "share": 5,
+          "note": "边际贡献已转正，Q1 完成最终去留评估",
+          "highlight": false
+        }
+      ]
+    },
+    "takeaways": [
+      {
+        "label": "利润弹性",
+        "metric": "+41.2% 净利",
+        "text": "全年经营利润增速显著高于 GMV 增速（+24.8%），毛利升级与运力降本释放出强劲经营杠杆。"
+      },
+      {
+        "label": "梯队结构",
+        "metric": "78% 核心底盘",
+        "text": "26 家旗舰与核心店贡献近八成利润，为 2027 年新拓门店与自有品牌研发提供充足资金弹药。"
+      },
+      {
+        "label": "尾部收敛",
+        "metric": "38/42 盈利",
+        "text": "盈利门店占比升至 90.5%，剩余 4 家治理店若 Q1 未达单店盈亏线将启动迁址或闭店止损。"
+      }
+    ]
+  },
+  "retroSection": {
+    "eyebrow": "04 · RETROSPECTIVE & 2027 PLAN",
+    "conclusionTitle": "守住单店盈利底线，2027 年向“55 店规模 + 31% 毛利 + ¥4.9 履约”进军",
+    "subtitle": "保持高毛利与精细排班优势，正面解决极端天气运力弹性、店长梯队断层与夜间订单供给缺口。",
+    "keep": {
+      "title": "做对的 3 件事（Keep）",
+      "tag": "固化为区域标准",
+      "items": [
+        {
+          "title": "以单店 P&L 为唯一考核准绳，拒绝规模虚胖",
+          "detail": "取消纯 GMV 冲量返点，把毛利额、报损率与单均履约成本纳入店长核心绩效，倒逼一线关注真实利润。"
+        },
+        {
+          "title": "运力与商品双轮联动，不被单一平台绑架",
+          "detail": "聚合多运力路由与自有鲜食开发同步推进，使华东区在平台费率调整周期内仍保持毛利净增长。"
+        },
+        {
+          "title": "每周一次单店红黄绿灯复盘，问题不过周",
+          "detail": "通过标准化周度经营例会与异常自动预警，把超时、缺货与报损问题拦截在萌芽期。"
+        }
+      ]
+    },
+    "fix": {
+      "title": "踩坑与待补短板（Fix）",
+      "tag": "2027 硬性纠偏",
+      "items": [
+        {
+          "title": "暑期暴雨与极端天气下运力溢价失控",
+          "rootCause": "恶劣天气应急运力协议覆盖率仅 40%，临时加价导致 7 月中旬连续 5 天单均配送费突破 ¥8.5。",
+          "solution2027": "Q1 与 3 家区域驻店运力签署恶劣天气保底协议，并上线“雨天自动阶梯起送价”保护单单毛利。"
+        },
+        {
+          "title": "新店扩张期优秀店长储备不足",
+          "rootCause": "上半年连开 6 店抽调骨干过快，导致 2 家老店短期拣货差错率抬头、复购短暂回落。",
+          "solution2027": "建立“1 名金牌店长带 2 名储备副店”双轨培养池，新店落位前 60 天锁定店长人选并完成跟岗考核。"
+        },
+        {
+          "title": "21:00–24:00 夜间即时消费供给缺口明显",
+          "rootCause": "夜间鲜食与冰品缺货率高达 18%，错失高毛利宵夜与应急场景增量订单。",
+          "solution2027": "Q2 在 15 家核心商圈门店试点夜间小仓补货与宵夜专柜，目标拉动夜间订单同比增长 +45%。"
+        }
+      ]
+    },
+    "roadmap": {
+      "title": "2027 年华东区 Q1–Q4 经营作战图",
+      "subtitle": "全年目标：在营门店 55 家、总 GMV ¥2.45 亿（+32%）、经营毛利率 31.0%、单均履约 ≤ ¥4.95",
+      "quarters": [
+        {
+          "quarter": "Q1",
+          "theme": "止损筑底",
+          "goal": "完成 4 家治理店最终处置与运力保底签约",
+          "milestones": [
+            "区域盈利门店比例提升至 95% 以上",
+            "签署极端天气驻店运力协议覆盖 100% 核心商圈"
+          ],
+          "support": "法务与财务闭店/迁址审批"
+        },
+        {
+          "quarter": "Q2",
+          "theme": "夜间增量",
+          "goal": "上线 15 店夜间专柜与自有品牌 2.0 扩品",
+          "milestones": [
+            "自有品牌销售占比突破 40%，毛利率达 30.2%",
+            "夜间 21–24 点订单量同比增长 +45%"
+          ],
+          "support": "供应链新品研发与冷链晚配"
+        },
+        {
+          "quarter": "Q3",
+          "theme": "稳健拓店",
+          "goal": "华东高密度商圈新拓 10 家高坪效标准店",
+          "milestones": [
+            "新店 90 天内爬坡盈亏平衡率 ≥ 85%",
+            "区域总门店规模达到 52 家"
+          ],
+          "support": "选址开发与储备店长池"
+        },
+        {
+          "quarter": "Q4",
+          "theme": "利润冲刺",
+          "goal": "全区冲刺 ¥2.45 亿 GMV 与利润率新高",
+          "milestones": [
+            "单均履约成本稳固压降至 ¥4.95 以内",
+            "区域年度经营利润突破 ¥2,100 万"
+          ],
+          "support": "年终大促货盘与现金流额度"
+        }
+      ]
+    }
+  },
+  "closingSection": {
+    "eyebrow": "05 · CLOSING & COMMITMENT",
+    "thanksHeading": "感谢 42 家门店一线伙伴与总部协同，2027 决胜高质量规模化",
+    "commitment": "2027 年华东区将继续坚持“算清每一单毛利、守住每一分钟履约、打赢每一家单店”的经营纪律，以稳健现金流和扎实盈利回报公司信任。",
+    "contactName": "沈明轩（化名）",
+    "contactRole": "华东区经营负责人 · 连锁即时零售事业部",
+    "contactEmail": "shen.mingxuan@demo-example.invalid",
+    "contactHandle": "内部会议室 / 经营复盘专线 · #HD-2026",
+    "qrLabel": "企微联系名片占位",
+    "archiveNote": "本报告为离线单文件经营驾驶舱，支持右上角切换暖白/暗夜主题与一键导出 A4 横版 PDF。"
+  }
+};
+  </script>
+  <script>
+(() => {
+'use strict';
+/* ==========================================================================
+   SHA-256 Utility: Web Crypto API + Pure-JS Fallback (100% file:// Safe)
+   ========================================================================== */
+
+function utf8ToBytes(str) {
+  if (typeof TextEncoder !== 'undefined') {
+    return new TextEncoder().encode(str);
+  }
+  const bytes = [];
+  for (let i = 0; i < str.length; i += 1) {
+    let code = str.charCodeAt(i);
+    if (code < 0x80) {
+      bytes.push(code);
+    } else if (code < 0x800) {
+      bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+    } else if ((code & 0xfc00) === 0xd800 && i + 1 < str.length && (str.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+      i += 1;
+      code = 0x10000 + (((code & 0x3ff) << 10) | (str.charCodeAt(i) & 0x3ff));
+      bytes.push(
+        0xf0 | (code >> 18),
+        0x80 | ((code >> 12) & 0x3f),
+        0x80 | ((code >> 6) & 0x3f),
+        0x80 | (code & 0x3f)
+      );
+    } else {
+      bytes.push(
+        0xe0 | (code >> 12),
+        0x80 | ((code >> 6) & 0x3f),
+        0x80 | (code & 0x3f)
+      );
+    }
+  }
+  return new Uint8Array(bytes);
+}
+
+function sha256PureJs(str) {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  const msg = utf8ToBytes(str);
+  const bitLen = msg.length * 8;
+  const padLen = ((msg.length + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(padLen);
+  buf.set(msg);
+  buf[msg.length] = 0x80;
+
+  const highBits = Math.floor(bitLen / 0x100000000);
+  const lowBits = bitLen >>> 0;
+  const view = new DataView(buf.buffer);
+  view.setUint32(padLen - 8, highBits, false);
+  view.setUint32(padLen - 4, lowBits, false);
+
+  let h0 = 0x6a09e667;
+  let h1 = 0xbb67ae85;
+  let h2 = 0x3c6ef372;
+  let h3 = 0xa54ff53a;
+  let h4 = 0x510e527f;
+  let h5 = 0x9b05688c;
+  let h6 = 0x1f83d9ab;
+  let h7 = 0x5be0cd19;
+
+  const w = new Int32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+  for (let offset = 0; offset < padLen; offset += 64) {
+    for (let i = 0; i < 16; i += 1) {
+      w[i] = view.getUint32(offset + i * 4, false) | 0;
+    }
+    for (let i = 16; i < 64; i += 1) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    let f = h5;
+    let g = h6;
+    let h = h7;
+
+    for (let i = 0; i < 64; i += 1) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) | 0;
+
+      h = g;
+      g = f;
+      f = e;
+      e = (d + temp1) | 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) | 0;
+    }
+
+    h0 = (h0 + a) | 0;
+    h1 = (h1 + b) | 0;
+    h2 = (h2 + c) | 0;
+    h3 = (h3 + d) | 0;
+    h4 = (h4 + e) | 0;
+    h5 = (h5 + f) | 0;
+    h6 = (h6 + g) | 0;
+    h7 = (h7 + h) | 0;
+  }
+
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map((v) => (v >>> 0).toString(16).padStart(8, '0'))
+    .join('');
+}
+
+async function sha256Hex(str) {
+  if (typeof window !== 'undefined' && window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+    try {
+      const bytes = new TextEncoder().encode(str);
+      const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    } catch (_err) {
+      return sha256PureJs(str);
+    }
+  }
+  return sha256PureJs(str);
+}
+
+
+/* ==========================================================================
+   Charts Engine: Pure SVG Sparklines + Interactive Main Chart + Aux Bars
+   Reads active CSS Custom Properties dynamically on theme change
+   ========================================================================== */
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function readThemeChartPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  const get = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+  return {
+    chart1: get('--chart-1', '#B8502D'),
+    chart2: get('--chart-2', '#2E4057'),
+    chart3: get('--chart-3', '#8C8A85'),
+    chart4: get('--chart-4', '#D4B499'),
+    grid: get('--chart-grid', 'rgba(24,24,27,0.06)'),
+    hairline: get('--border-hairline', 'rgba(24,24,27,0.09)'),
+    strong: get('--border-strong', 'rgba(24,24,27,0.18)'),
+    textPrimary: get('--text-primary', '#18181B'),
+    textSecondary: get('--text-secondary', '#52525B'),
+    textMuted: get('--text-muted', '#8C8A85'),
+    surface: get('--bg-surface', '#FFFFFF'),
+    subtle: get('--bg-subtle', '#F3EFEA'),
+    accent: get('--accent-primary', '#B8502D'),
+    fontMono: get('--font-mono', 'ui-monospace, monospace'),
+    fontSans: get('--font-sans', 'sans-serif')
+  };
+}
+
+function colorForToken(palette, token) {
+  if (token === 'chart-1') return palette.chart1;
+  if (token === 'chart-2') return palette.chart2;
+  if (token === 'chart-3') return palette.chart3;
+  if (token === 'chart-4') return palette.chart4;
+  return palette.chart1;
+}
+
+function createSvgEl(tag, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tag);
+  Object.keys(attrs).forEach((k) => {
+    if (attrs[k] !== undefined && attrs[k] !== null) {
+      el.setAttribute(k, String(attrs[k]));
+    }
+  });
+  return el;
+}
+
+function formatChartNum(val, unit = '') {
+  const abs = Math.abs(val);
+  const decimals = Number.isInteger(val) ? 0 : abs < 10 ? 2 : 1;
+  const formatted = val.toLocaleString('zh-CN', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  return unit ? `${formatted}${unit}` : formatted;
+}
+
+function computeNiceScale(minVal, maxVal, tickCount = 4) {
+  let lo = Math.min(minVal, maxVal);
+  let hi = Math.max(minVal, maxVal);
+  if (lo === hi) {
+    hi = lo + 10;
+  }
+  if (lo > 0 && lo / hi < 0.35) {
+    lo = 0;
+  }
+  const range = hi - lo;
+  const rawStep = range / tickCount;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const norm = rawStep / mag;
+  let step;
+  if (norm <= 1.2) step = 1 * mag;
+  else if (norm <= 2.5) step = 2 * mag;
+  else if (norm <= 5.5) step = 5 * mag;
+  else step = 10 * mag;
+
+  const niceMin = Math.floor(lo / step) * step;
+  const niceMax = Math.ceil(hi / step) * step;
+  const ticks = [];
+  for (let v = niceMin; v <= niceMax + step * 0.001; v += step) {
+    ticks.push(Number(v.toFixed(6)));
+  }
+  return { min: niceMin, max: niceMax, ticks };
+}
+
+function buildSmoothPath(points) {
+  if (!points.length) return '';
+  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+  let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const t = 0.18;
+    const cp1x = p1.x + (p2.x - p0.x) * t;
+    const cp1y = p1.y + (p2.y - p0.y) * t;
+    const cp2x = p2.x - (p3.x - p1.x) * t;
+    const cp2y = p2.y - (p3.y - p1.y) * t;
+    d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+  return d;
+}
+
+/* Global Floating Tooltip Controller */
+const Tooltip = (() => {
+  let el = null;
+
+  function ensure() {
+    if (!el) el = document.getElementById('chart-tooltip');
+    return el;
+  }
+
+  function show(clientX, clientY, title, rows, opts = {}) {
+    const node = ensure();
+    if (!node) return;
+    const rowsHtml = rows
+      .map(
+        (r) =>
+          `<div class="chart-tooltip__row">` +
+          `<span class="chart-tooltip__name"><span class="chart-tooltip__dot" style="background:${r.color}"></span>${escapeHtml(r.name)}</span>` +
+          `<span class="chart-tooltip__val">${escapeHtml(r.value)}</span>` +
+          `</div>`
+      )
+      .join('');
+    node.innerHTML = `<div class="chart-tooltip__title">${escapeHtml(title)}</div><div class="chart-tooltip__rows">${rowsHtml}</div>`;
+    node.classList.add('is-visible');
+
+    const pad = 14;
+    const rect = node.getBoundingClientRect();
+    let x = opts.preferLeft ? clientX - rect.width - 18 : clientX + 16;
+    let y = clientY - rect.height - 14;
+    if (!opts.preferLeft && x + rect.width + pad > window.innerWidth) {
+      x = clientX - rect.width - 18;
+    }
+    if (opts.preferLeft && x < pad) {
+      x = clientX + 16;
+    }
+    if (x + rect.width + pad > window.innerWidth) {
+      x = Math.max(pad, window.innerWidth - rect.width - pad);
+    }
+    if (x < pad) x = pad;
+    if (y < pad) {
+      y = clientY + 18;
+    }
+    if (y + rect.height + pad > window.innerHeight) {
+      y = Math.max(pad, window.innerHeight - rect.height - pad);
+    }
+    node.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+  }
+
+  function hide() {
+    const node = ensure();
+    if (!node) return;
+    node.classList.remove('is-visible');
+  }
+
+  return { show, hide };
+})();
+
+/* --------------------------------------------------------------------------
+   1. KPI Sparkline Renderer (36px height, 1.75px stroke, 14%->0% gradient)
+   -------------------------------------------------------------------------- */
+function renderSparkline(container, dataPoints, unit, metricName, uid) {
+  container.innerHTML = '';
+  if (!dataPoints || dataPoints.length < 2) return;
+
+  const palette = readThemeChartPalette();
+  const W = 220;
+  const H = 36;
+  const padX = 4;
+  const padTop = 5;
+  const padBottom = 4;
+
+  const vals = dataPoints.map((d) => d.value);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+
+  const pts = dataPoints.map((d, i) => {
+    const x = padX + (i / (dataPoints.length - 1)) * (W - padX * 2);
+    const y = padTop + (1 - (d.value - min) / span) * (H - padTop - padBottom);
+    return { x, y, label: d.label, value: d.value };
+  });
+
+  const svg = createSvgEl('svg', {
+    viewBox: `0 0 ${W} ${H}`,
+    preserveAspectRatio: 'none',
+    role: 'img',
+    'aria-label': `${metricName} 年度趋势线`
+  });
+
+  const gradId = `spark-grad-${uid}`;
+  const defs = createSvgEl('defs');
+  const lg = createSvgEl('linearGradient', { id: gradId, x1: '0', y1: '0', x2: '0', y2: '1' });
+  lg.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': palette.chart1, 'stop-opacity': '0.14' }));
+  lg.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': palette.chart1, 'stop-opacity': '0' }));
+  defs.appendChild(lg);
+  svg.appendChild(defs);
+
+  const linePath = buildSmoothPath(pts);
+  const last = pts[pts.length - 1];
+  const first = pts[0];
+  const areaPath = `${linePath} L ${last.x.toFixed(2)} ${H} L ${first.x.toFixed(2)} ${H} Z`;
+
+  svg.appendChild(createSvgEl('path', { d: areaPath, fill: `url(#${gradId})` }));
+  svg.appendChild(
+    createSvgEl('path', {
+      d: linePath,
+      fill: 'none',
+      stroke: palette.chart1,
+      'stroke-width': '1.75',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'vector-effect': 'non-scaling-stroke'
+    })
+  );
+
+  // Hover indicator dot
+  const hoverDot = createSvgEl('circle', {
+    cx: last.x.toFixed(2),
+    cy: last.y.toFixed(2),
+    r: '3.2',
+    fill: palette.chart1,
+    stroke: palette.surface,
+    'stroke-width': '1.5'
+  });
+  svg.appendChild(hoverDot);
+
+  // Invisible interactive hit overlay
+  const hitRect = createSvgEl('rect', {
+    x: 0,
+    y: 0,
+    width: W,
+    height: H,
+    fill: 'transparent',
+    style: 'cursor: crosshair;'
+  });
+
+  const handleMove = (clientX, clientY) => {
+    const rect = svg.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / (rect.width || 1)));
+    const idx = Math.round(ratio * (pts.length - 1));
+    const p = pts[idx];
+    hoverDot.setAttribute('cx', p.x.toFixed(2));
+    hoverDot.setAttribute('cy', p.y.toFixed(2));
+    hoverDot.setAttribute('r', '4');
+    Tooltip.show(clientX, clientY, `${metricName} · ${p.label}`, [
+      { name: '当期数值', value: formatChartNum(p.value, unit || ''), color: palette.chart1 }
+    ]);
+  };
+
+  hitRect.addEventListener('pointermove', (e) => handleMove(e.clientX, e.clientY));
+  hitRect.addEventListener('pointerleave', () => {
+    hoverDot.setAttribute('cx', last.x.toFixed(2));
+    hoverDot.setAttribute('cy', last.y.toFixed(2));
+    hoverDot.setAttribute('r', '3.2');
+    Tooltip.hide();
+  });
+
+  svg.appendChild(hitRect);
+  container.appendChild(svg);
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Interactive Chart Renderer (Line+Area / Grouped Bar + Callout)
+   -------------------------------------------------------------------------- */
+function renderMainChart(stageEl, legendEl, view) {
+  stageEl.innerHTML = '';
+  legendEl.innerHTML = '';
+  if (!view || !view.categories || !view.series) return;
+
+  const palette = readThemeChartPalette();
+
+  // Render clean legend
+  view.series.forEach((s) => {
+    const color = colorForToken(palette, s.colorToken);
+    const item = document.createElement('span');
+    item.className = 'legend-item';
+    const swatch = document.createElement('span');
+    swatch.className = s.dashed ? 'legend-swatch legend-swatch--dashed' : 'legend-swatch';
+    if (s.dashed) {
+      swatch.style.borderColor = color;
+    } else {
+      swatch.style.backgroundColor = color;
+    }
+    const txt = document.createElement('span');
+    txt.textContent = s.name;
+    item.appendChild(swatch);
+    item.appendChild(txt);
+    legendEl.appendChild(item);
+  });
+
+  const W = 720;
+  const H = 316;
+  const pad = { top: 48, right: 24, bottom: 34, left: 48 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const allVals = view.series.flatMap((s) => s.values);
+  const scale = computeNiceScale(Math.min(...allVals), Math.max(...allVals), 4);
+  const yFor = (val) => pad.top + (1 - (val - scale.min) / (scale.max - scale.min || 1)) * plotH;
+
+  const svg = createSvgEl('svg', {
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `${view.label} 数据趋势图表`
+  });
+
+  // Gradient for primary area
+  const defs = createSvgEl('defs');
+  const areaGrad = createSvgEl('linearGradient', { id: 'main-chart-area-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
+  areaGrad.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': palette.chart1, 'stop-opacity': '0.13' }));
+  areaGrad.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': palette.chart1, 'stop-opacity': '0' }));
+  defs.appendChild(areaGrad);
+  svg.appendChild(defs);
+
+  // Horizontal gridlines only (<= 6% opacity) + baseline
+  scale.ticks.forEach((tick, idx) => {
+    const y = yFor(tick);
+    svg.appendChild(
+      createSvgEl('line', {
+        x1: pad.left,
+        x2: W - pad.right,
+        y1: y.toFixed(1),
+        y2: y.toFixed(1),
+        stroke: idx === 0 ? palette.hairline : palette.grid,
+        'stroke-width': '1'
+      })
+    );
+    const label = createSvgEl('text', {
+      x: pad.left - 10,
+      y: (y + 3.5).toFixed(1),
+      'text-anchor': 'end',
+      fill: palette.textMuted,
+      'font-family': palette.fontMono,
+      'font-size': '11'
+    });
+    label.textContent = Number.isInteger(tick) ? tick.toLocaleString('zh-CN') : tick.toFixed(1);
+    svg.appendChild(label);
+  });
+
+  const n = view.categories.length;
+  const xForIndex = (i) => {
+    if (view.type === 'bar') {
+      const slot = plotW / n;
+      return pad.left + slot * i + slot / 2;
+    }
+    return n === 1 ? pad.left + plotW / 2 : pad.left + (i / (n - 1)) * plotW;
+  };
+
+  // X-axis labels
+  view.categories.forEach((cat, i) => {
+    const x = xForIndex(i);
+    const t = createSvgEl('text', {
+      x: x.toFixed(1),
+      y: H - 10,
+      'text-anchor': 'middle',
+      fill: palette.textMuted,
+      'font-family': palette.fontMono,
+      'font-size': '11'
+    });
+    t.textContent = cat;
+    svg.appendChild(t);
+  });
+
+  // Interactive hover crosshair / column highlight layer
+  const hoverBand = createSvgEl('rect', {
+    x: 0,
+    y: pad.top,
+    width: 0,
+    height: plotH,
+    fill: palette.grid,
+    opacity: '0',
+    rx: '4'
+  });
+  const hoverLine = createSvgEl('line', {
+    x1: 0,
+    x2: 0,
+    y1: pad.top,
+    y2: pad.top + plotH,
+    stroke: palette.strong,
+    'stroke-width': '1',
+    'stroke-dasharray': '3 3',
+    opacity: '0'
+  });
+  svg.appendChild(hoverBand);
+  svg.appendChild(hoverLine);
+
+  const seriesPoints = [];
+
+  if (view.type === 'bar') {
+    const slotW = plotW / n;
+    const sCount = view.series.length;
+    const groupW = Math.min(slotW * 0.62, sCount * 28);
+    const barGap = 5;
+    const barW = Math.max(10, (groupW - barGap * (sCount - 1)) / sCount);
+
+    view.series.forEach((s, sIdx) => {
+      const color = colorForToken(palette, s.colorToken);
+      const pts = [];
+      s.values.forEach((v, i) => {
+        const cx = xForIndex(i);
+        const x = cx - groupW / 2 + sIdx * (barW + barGap);
+        const y = yFor(v);
+        const h = Math.max(2, pad.top + plotH - y);
+        pts.push({ x: x + barW / 2, y, value: v });
+
+        const rect = createSvgEl('rect', {
+          x: x.toFixed(1),
+          y: y.toFixed(1),
+          width: barW.toFixed(1),
+          height: h.toFixed(1),
+          rx: '3',
+          fill: color,
+          'fill-opacity': sIdx === 0 ? '0.92' : '0.42'
+        });
+        svg.appendChild(rect);
+      });
+      seriesPoints.push(pts);
+    });
+  } else {
+    // Line chart: render secondary series first so primary sits cleanly on top
+    const renderOrder = view.series.map((s, idx) => ({ s, idx })).reverse();
+
+    renderOrder.forEach(({ s, idx }) => {
+      const color = colorForToken(palette, s.colorToken);
+      const pts = s.values.map((v, i) => ({ x: xForIndex(i), y: yFor(v), value: v }));
+      seriesPoints[idx] = pts;
+
+      const d = buildSmoothPath(pts);
+      if (idx === 0) {
+        const areaD = `${d} L ${pts[pts.length - 1].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} L ${pts[0].x.toFixed(2)} ${(pad.top + plotH).toFixed(2)} Z`;
+        svg.appendChild(createSvgEl('path', { d: areaD, fill: 'url(#main-chart-area-grad)' }));
+      }
+      svg.appendChild(
+        createSvgEl('path', {
+          d,
+          fill: 'none',
+          stroke: color,
+          'stroke-width': idx === 0 ? '2.25' : '1.6',
+          'stroke-dasharray': s.dashed ? '5 4' : null,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        })
+      );
+
+      if (idx === 0) {
+        const last = pts[pts.length - 1];
+        svg.appendChild(
+          createSvgEl('circle', {
+            cx: last.x.toFixed(1),
+            cy: last.y.toFixed(1),
+            r: '3.6',
+            fill: color,
+            stroke: palette.surface,
+            'stroke-width': '1.8'
+          })
+        );
+      }
+    });
+  }
+
+  // Direct Callout Annotation anchored cleanly in upper-left whitespace (away from main curve)
+  let calloutEl = null;
+  if (view.callout && typeof view.callout.index === 'number') {
+    const sIdx = view.callout.seriesIndex || 0;
+    const pt = seriesPoints[sIdx] && seriesPoints[sIdx][view.callout.index];
+    if (pt) {
+      const approxWidth = (str, px) => {
+        let w = 0;
+        for (const ch of String(str || '')) {
+          w += ch.charCodeAt(0) > 255 ? px * 1.02 : px * 0.62;
+        }
+        return w;
+      };
+      const calloutGroup = createSvgEl('g', { class: 'chart-callout' });
+      const titleW = approxWidth(view.callout.title, 11.5);
+      const detailW = approxWidth(view.callout.detail || '', 10);
+      const boxW = Math.min(280, Math.max(156, Math.ceil(Math.max(titleW, detailW)) + 24));
+      const boxH = view.callout.detail ? 40 : 28;
+
+      // Anchor to top-left whitespace whenever space permits (e.g. months 5-7 for Demo 1, months 4-6 for Demo 2).
+      // Only flip to top-right when the target point is on the far left (e.g. index 0 bar).
+      const preferLeft = view.callout.anchorSide
+        ? view.callout.anchorSide === 'top-left'
+        : view.callout.index > 0 && pt.x - pad.left >= boxW * 0.65;
+
+      let bx;
+      if (preferLeft) {
+        bx = Math.max(pad.left + 8, pt.x - boxW - 22);
+      } else {
+        bx = Math.min(W - pad.right - boxW - 8, pt.x + 22);
+      }
+
+      // Keep callout box in the clear upper whitespace above the curve segment underneath it
+      const underlyingMinY = seriesPoints.reduce((acc, sPts) => {
+        if (!sPts) return acc;
+        sPts.forEach((p) => {
+          if (p.x >= bx - 10 && p.x <= bx + boxW + 10) {
+            acc = Math.min(acc, p.y);
+          }
+        });
+        return acc;
+      }, pt.y);
+
+      const by = Math.max(6, Math.min(pt.y - boxH - 18, underlyingMinY - boxH - 12));
+      const anchorX = preferLeft ? bx + boxW : bx;
+      const anchorY = Math.min(by + boxH - 8, Math.max(by + 10, by + boxH * 0.62));
+
+      calloutGroup.appendChild(
+        createSvgEl('line', {
+          x1: pt.x.toFixed(1),
+          y1: pt.y.toFixed(1),
+          x2: anchorX.toFixed(1),
+          y2: anchorY.toFixed(1),
+          stroke: palette.accent,
+          'stroke-width': '1',
+          'stroke-dasharray': '2 2'
+        })
+      );
+      calloutGroup.appendChild(
+        createSvgEl('circle', {
+          cx: pt.x.toFixed(1),
+          cy: pt.y.toFixed(1),
+          r: '4.5',
+          fill: palette.accent,
+          stroke: palette.surface,
+          'stroke-width': '2'
+        })
+      );
+      calloutGroup.appendChild(
+        createSvgEl('rect', {
+          x: bx.toFixed(1),
+          y: by.toFixed(1),
+          width: boxW.toFixed(1),
+          height: boxH,
+          rx: '6',
+          fill: palette.surface,
+          stroke: palette.accent,
+          'stroke-opacity': '0.45',
+          'stroke-width': '1'
+        })
+      );
+      const tTitle = createSvgEl('text', {
+        x: (bx + 11).toFixed(1),
+        y: (by + 16).toFixed(1),
+        fill: palette.textPrimary,
+        'font-family': palette.fontSans,
+        'font-size': '11.5',
+        'font-weight': '600'
+      });
+      tTitle.textContent = view.callout.title;
+      calloutGroup.appendChild(tTitle);
+
+      if (view.callout.detail) {
+        const tSub = createSvgEl('text', {
+          x: (bx + 11).toFixed(1),
+          y: (by + 30).toFixed(1),
+          fill: palette.textMuted,
+          'font-family': palette.fontMono,
+          'font-size': '10'
+        });
+        tSub.textContent = view.callout.detail;
+        calloutGroup.appendChild(tSub);
+      }
+      svg.appendChild(calloutGroup);
+      calloutEl = calloutGroup;
+    }
+  }
+
+  // Dynamic hover dots for line charts
+  const activeDots = view.series.map((s) => {
+    const c = createSvgEl('circle', {
+      cx: '-20',
+      cy: '-20',
+      r: '4.5',
+      fill: colorForToken(palette, s.colorToken),
+      stroke: palette.surface,
+      'stroke-width': '2',
+      opacity: '0'
+    });
+    svg.appendChild(c);
+    return c;
+  });
+
+  // Pointer & Touch interactive overlay
+  const hitArea = createSvgEl('rect', {
+    x: pad.left,
+    y: pad.top,
+    width: plotW,
+    height: plotH,
+    fill: 'transparent',
+    style: 'cursor: crosshair;'
+  });
+
+  const onInteract = (clientX, clientY) => {
+    const rect = svg.getBoundingClientRect();
+    const relX = ((clientX - rect.left) / (rect.width || 1)) * W;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < n; i += 1) {
+      const dist = Math.abs(relX - xForIndex(i));
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+
+    const cx = xForIndex(bestIdx);
+    if (view.type === 'bar') {
+      const bw = Math.min(plotW / n, 88);
+      hoverBand.setAttribute('x', (cx - bw / 2).toFixed(1));
+      hoverBand.setAttribute('width', bw.toFixed(1));
+      hoverBand.setAttribute('opacity', '1');
+      hoverLine.setAttribute('opacity', '0');
+      activeDots.forEach((d) => d.setAttribute('opacity', '0'));
+    } else {
+      hoverLine.setAttribute('x1', cx.toFixed(1));
+      hoverLine.setAttribute('x2', cx.toFixed(1));
+      hoverLine.setAttribute('opacity', '1');
+      hoverBand.setAttribute('opacity', '0');
+      activeDots.forEach((dot, sIdx) => {
+        const pt = seriesPoints[sIdx][bestIdx];
+        dot.setAttribute('cx', pt.x.toFixed(1));
+        dot.setAttribute('cy', pt.y.toFixed(1));
+        dot.setAttribute('opacity', '1');
+      });
+    }
+
+    if (calloutEl) {
+      calloutEl.classList.add('is-dimmed');
+    }
+
+    const rows = view.series.map((s) => ({
+      name: s.name,
+      value: formatChartNum(s.values[bestIdx], view.unit || ''),
+      color: colorForToken(palette, s.colorToken)
+    }));
+    const inRightHalf = bestIdx >= Math.floor(n / 2) || clientX - rect.left > rect.width * 0.5;
+    Tooltip.show(clientX, clientY, `${view.categories[bestIdx]} · ${view.label}`, rows, {
+      preferLeft: inRightHalf
+    });
+  };
+
+  const onLeave = () => {
+    hoverLine.setAttribute('opacity', '0');
+    hoverBand.setAttribute('opacity', '0');
+    activeDots.forEach((d) => d.setAttribute('opacity', '0'));
+    if (calloutEl) {
+      calloutEl.classList.remove('is-dimmed');
+    }
+    Tooltip.hide();
+  };
+
+  hitArea.addEventListener('pointermove', (e) => onInteract(e.clientX, e.clientY));
+  hitArea.addEventListener('pointerdown', (e) => onInteract(e.clientX, e.clientY));
+  hitArea.addEventListener('pointerleave', onLeave);
+
+  svg.appendChild(hitArea);
+  stageEl.appendChild(svg);
+}
+
+/* --------------------------------------------------------------------------
+   3. Auxiliary Attribution / Composition Chart (4 Cols)
+   -------------------------------------------------------------------------- */
+function renderAuxChart(container, aux) {
+  container.innerHTML = '';
+  if (!aux || !aux.items) return;
+
+  const palette = readThemeChartPalette();
+  const maxShare = Math.max(...aux.items.map((it) => it.share), 1);
+
+  aux.items.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = `aux-row${item.highlight ? ' aux-row--highlight' : ''}`;
+    const widthPct = Math.max(6, Math.round((item.share / maxShare) * 100));
+    const valStr = item.displayValue || formatChartNum(item.value, aux.unit || '');
+
+    row.innerHTML =
+      `<div class="aux-row__top">` +
+      `<span class="aux-row__name">${escapeHtml(item.label)}</span>` +
+      `<span class="aux-row__val">${escapeHtml(valStr)}<span class="aux-row__share">${item.share}%</span></span>` +
+      `</div>` +
+      `<div class="aux-row__track"><div class="aux-row__fill" style="width:${widthPct}%"></div></div>` +
+      `<div class="aux-row__note">${escapeHtml(item.note)}</div>`;
+
+    row.addEventListener('pointermove', (e) => {
+      Tooltip.show(e.clientX, e.clientY, item.label, [
+        { name: '规模 / 贡献', value: valStr, color: item.highlight ? palette.chart1 : palette.chart3 },
+        { name: '占比份额', value: `${item.share}%`, color: palette.chart2 }
+      ]);
+    });
+    row.addEventListener('pointerleave', () => Tooltip.hide());
+    container.appendChild(row);
+  });
+}
+
+
+/* ==========================================================================
+   Motion Engine: Scroll Reveal (60ms stagger), KPI Count-Up (650ms),
+   Reading Progress Bar, Style B Cursor Sheen & Print Snap
+   ========================================================================== */
+
+const Motion = (() => {
+  const reducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function formatKpiNumber(val, decimals) {
+    return val.toLocaleString('zh-CN', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function animateCounter(el) {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+
+    const target = Number(el.dataset.target || '0');
+    const decimals = Number(el.dataset.decimals || '0');
+    if (reducedMotion()) {
+      el.textContent = formatKpiNumber(target, decimals);
+      return;
+    }
+
+    const duration = 650;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = target * eased;
+      el.textContent = formatKpiNumber(current, decimals);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = formatKpiNumber(target, decimals);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function snapAllImmediate() {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    document.querySelectorAll('.kpi-value[data-target]').forEach((el) => {
+      el.dataset.counted = 'true';
+      el.textContent = formatKpiNumber(Number(el.dataset.target || '0'), Number(el.dataset.decimals || '0'));
+    });
+  }
+
+  function initReadingProgress() {
+    const bar = document.getElementById('reading-progress-bar');
+    if (!bar) return;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(2)}%`;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  function initRevealAndCounters() {
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    if (reducedMotion() || typeof IntersectionObserver === 'undefined') {
+      snapAllImmediate();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('is-visible');
+          el.querySelectorAll('.kpi-value[data-target]').forEach((numEl) => animateCounter(numEl));
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Snap immediately before printing so PDF never misses un-scrolled blocks or mid-count numbers
+    window.addEventListener('beforeprint', snapAllImmediate);
+  }
+
+  function initCardSpotlight() {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('.interactive-card') : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  function start() {
+    initReadingProgress();
+    initRevealAndCounters();
+    initCardSpotlight();
+  }
+
+  return { start, snapAllImmediate };
+})();
+
+
+/* ==========================================================================
+   Year-End Report Studio · Main Application Controller
+   Data-driven Renderer + Theme Engine + Access Lock + Toolbar Actions
+   ========================================================================== */
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeTheme(themeName) {
+  if (themeName === 'executive-dark') return 'executive-dark';
+  return 'warm-editorial';
+}
+
+(function bootReport() {
+  const DATA = window.REPORT_DATA;
+  if (!DATA) return;
+
+  let currentTheme = normalizeTheme(DATA.theme && DATA.theme.default);
+  let activeChartViewIdx = 0;
+  let motionStarted = false;
+
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  if (DATA.meta && DATA.meta.docTitle) {
+    document.title = DATA.meta.docTitle;
+  }
+
+  /* ------------------------------------------------------------------------
+     SVG Inline Icons (Zero external asset dependency)
+     ------------------------------------------------------------------------ */
+  const ICONS = {
+    theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    fullscreen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`,
+    print: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+    lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    chevron: `<svg class="evidence-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+    qr: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></svg>`
+  };
+
+  /* ------------------------------------------------------------------------
+     Render 6 Core Modules Strictly Following DESIGN_SYSTEM_SPEC.md
+     ------------------------------------------------------------------------ */
+  function renderCover() {
+    const el = document.getElementById('sec-cover');
+    const m = DATA.meta;
+    const c = DATA.cover;
+    const sp = c.summaryPanel;
+
+    const anchorsHtml = c.anchors
+      .map(
+        (a, i) =>
+          `<a class="anchor-pill" href="#${escapeHtml(a.target)}">` +
+          `<span class="anchor-pill__idx">${escapeHtml(a.index || `0${i + 1}`)}</span>` +
+          `<span>${escapeHtml(a.label)}</span>` +
+          `</a>`
+      )
+      .join('');
+
+    const judgmentsHtml = sp.judgments
+      .map(
+        (j) =>
+          `<li class="judgment-item">` +
+          `<span class="judgment-tag">${escapeHtml(j.tag)}</span>` +
+          `<span>${escapeHtml(j.text)}</span>` +
+          `</li>`
+      )
+      .join('');
+
+    el.innerHTML =
+      `<div class="cover-top-rule">` +
+      `  <div class="cover-meta">` +
+      `    <span class="cover-meta__badge">${escapeHtml(m.badgeText || `${m.reportYear} ANNUAL REVIEW`)}</span>` +
+      `    <span class="cover-meta__sep">·</span>` +
+      `    <span>${escapeHtml(m.author)}</span>` +
+      `    <span class="cover-meta__sep">/</span>` +
+      `    <span>${escapeHtml(m.role)}</span>` +
+      `    <span class="cover-meta__sep">/</span>` +
+      `    <span>${escapeHtml(m.department)}</span>` +
+      `    <span class="cover-meta__sep">/</span>` +
+      `    <span>${escapeHtml(m.reportDate || m.period)}</span>` +
+      `  </div>` +
+      `</div>` +
+      `<div class="cover-grid">` +
+      `  <div class="cover-main reveal">` +
+      `    <h1 class="cover-headline">${escapeHtml(c.headlinePrefix)}<span class="cover-headline__highlight">${escapeHtml(c.headlineHighlight)}</span>${escapeHtml(c.headlineSuffix)}</h1>` +
+      `    <p class="cover-subtitle">${escapeHtml(c.subtitle)}</p>` +
+      `    <nav class="cover-anchors no-print" aria-label="章节快捷导航">${anchorsHtml}</nav>` +
+      `  </div>` +
+      `  <aside class="cover-aside reveal" style="--stagger:90ms">` +
+      `    <div class="cover-panel">` +
+      `      <div class="cover-panel__top">` +
+      `        <div>` +
+      `          <div class="cover-panel__eyebrow">${escapeHtml(sp.eyebrow)}</div>` +
+      `          <div class="cover-panel__title">${escapeHtml(sp.title)}</div>` +
+      `        </div>` +
+      `        <div class="cover-panel__score">` +
+      `          <span class="cover-panel__score-val">${escapeHtml(sp.scoreValue)}</span><span class="cover-panel__score-unit">${escapeHtml(sp.scoreUnit)}</span>` +
+      `          <span class="cover-panel__score-label">${escapeHtml(sp.scoreLabel)}</span>` +
+      `        </div>` +
+      `      </div>` +
+      `      <ul class="judgment-list">${judgmentsHtml}</ul>` +
+      `    </div>` +
+      `  </aside>` +
+      `</div>` +
+      `<div class="cover-scroll-cue no-print">` +
+      `  <span>REPORTING PERIOD · ${escapeHtml(m.period)}</span>` +
+      `  <span>SCROLL TO EXPLORE ↓</span>` +
+      `</div>`;
+
+    const anchorEls = el.querySelectorAll('.anchor-pill');
+    anchorEls.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        anchorEls.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+      });
+    });
+  }
+
+  function renderKpis() {
+    const el = document.getElementById('sec-kpi');
+    const sec = DATA.kpiSection;
+
+    const cardsHtml = sec.items
+      .map((item, idx) => {
+        const progressPct = Math.min(100, Math.max(0, Number(item.progress || 0)));
+        const formattedInit = Number(item.value).toLocaleString('zh-CN', {
+          minimumFractionDigits: item.decimals || 0,
+          maximumFractionDigits: item.decimals || 0
+        });
+        return (
+          `<article class="card interactive-card kpi-card reveal" style="--stagger:${idx * 60}ms">` +
+          `  <div class="kpi-card__head">` +
+          `    <span class="kpi-card__name">${escapeHtml(item.name)}</span>` +
+          `    <span class="delta-pill delta-pill--${escapeHtml(item.deltaTone || 'positive')}">${escapeHtml(item.deltaText)}</span>` +
+          `  </div>` +
+          `  <div class="kpi-card__figure">` +
+          (item.prefix ? `<span class="kpi-card__prefix">${escapeHtml(item.prefix)}</span>` : '') +
+          `    <span class="kpi-value" data-target="${escapeHtml(item.value)}" data-decimals="${escapeHtml(item.decimals || 0)}">${escapeHtml(formattedInit)}</span>` +
+          (item.unit ? `<span class="kpi-card__unit">${escapeHtml(item.unit)}</span>` : '') +
+          `  </div>` +
+          `  <div class="kpi-card__spark" id="kpi-spark-${idx}"></div>` +
+          `  <div class="kpi-card__foot">` +
+          `    <div class="kpi-card__footnote">${escapeHtml(item.footnote)}</div>` +
+          `    <div class="kpi-progress" aria-hidden="true"><div class="kpi-progress__fill" style="width:${progressPct}%"></div></div>` +
+          `  </div>` +
+          `</article>`
+        );
+      })
+      .join('');
+
+    el.innerHTML =
+      `<header class="section-header reveal">` +
+      `  <div class="section-eyebrow">${escapeHtml(sec.eyebrow)}</div>` +
+      `  <h2 class="section-title">${escapeHtml(sec.conclusionTitle)}</h2>` +
+      `  <p class="section-subtitle">${escapeHtml(sec.subtitle)}</p>` +
+      `</header>` +
+      `<div class="kpi-grid">${cardsHtml}</div>`;
+  }
+
+  function renderProjects() {
+    const el = document.getElementById('sec-projects');
+    const sec = DATA.projectsSection;
+
+    const cardsHtml = sec.items
+      .map((proj, idx) => {
+        const actionsHtml = proj.actions.map((act) => `<li>${escapeHtml(act)}</li>`).join('');
+        const metricsHtml = (proj.evidence.metrics || [])
+          .map(
+            (m) =>
+              `<div class="evidence-metric">` +
+              `  <div class="evidence-metric__val">${escapeHtml(m.value)}</div>` +
+              `  <div class="evidence-metric__label">${escapeHtml(m.label)}</div>` +
+              `</div>`
+          )
+          .join('');
+        const milestonesHtml = (proj.evidence.milestones || [])
+          .map(
+            (ms) =>
+              `<div class="milestone-row">` +
+              `  <span class="milestone-date">${escapeHtml(ms.date)}</span>` +
+              `  <span class="milestone-event">${escapeHtml(ms.event)}</span>` +
+              `</div>`
+          )
+          .join('');
+
+        return (
+          `<article class="card interactive-card project-card reveal" style="--stagger:${idx * 60}ms">` +
+          `  <div class="project-card__layout">` +
+          `    <div class="project-card__anchor">` +
+          `      <div class="project-card__top-row">` +
+          `        <span class="project-card__index">${escapeHtml(proj.index)}</span>` +
+          `        <span class="role-pill">${escapeHtml(proj.roleTag)}</span>` +
+          `      </div>` +
+          `      <h3 class="project-card__title">${escapeHtml(proj.title)}</h3>` +
+          `      <div class="project-card__metric-box">` +
+          `        <div class="project-card__metric-val">${escapeHtml(proj.metricValue)}</div>` +
+          `        <div class="project-card__metric-label">${escapeHtml(proj.metricLabel)}</div>` +
+          `      </div>` +
+          `    </div>` +
+          `    <div class="project-card__body">` +
+          `      <div class="project-block">` +
+          `        <span class="project-block__label">背景痛点</span>` +
+          `        <p class="project-block__text">${escapeHtml(proj.context)}</p>` +
+          `      </div>` +
+          `      <div class="project-block">` +
+          `        <span class="project-block__label">关键动作</span>` +
+          `        <ul class="project-actions">${actionsHtml}</ul>` +
+          `      </div>` +
+          `      <div class="project-block">` +
+          `        <span class="project-block__label">业务沉淀</span>` +
+          `        <div class="project-asset">${escapeHtml(proj.asset)}</div>` +
+          `      </div>` +
+          `    </div>` +
+          `  </div>` +
+          `  <div class="project-card__footer no-print">` +
+          `    <button type="button" class="evidence-toggle" aria-expanded="false" aria-controls="evidence-drawer-${idx}" data-evidence-idx="${idx}">` +
+          `      ${ICONS.chevron}` +
+          `      <span>展开详细数据证据与里程碑</span>` +
+          `    </button>` +
+          `    <div class="evidence-drawer" id="evidence-drawer-${idx}">` +
+          `      <div class="evidence-drawer__inner">` +
+          `        <div class="evidence-content">` +
+          `          <div>` +
+          `            <p class="evidence-summary">${escapeHtml(proj.evidence.summary)}</p>` +
+          `            <div class="evidence-metrics">${metricsHtml}</div>` +
+          `          </div>` +
+          `          <div class="evidence-milestones">${milestonesHtml}</div>` +
+          `        </div>` +
+          `      </div>` +
+          `    </div>` +
+          `  </div>` +
+          `</article>`
+        );
+      })
+      .join('');
+
+    el.innerHTML =
+      `<header class="section-header reveal">` +
+      `  <div class="section-eyebrow">${escapeHtml(sec.eyebrow)}</div>` +
+      `  <h2 class="section-title">${escapeHtml(sec.conclusionTitle)}</h2>` +
+      `  <p class="section-subtitle">${escapeHtml(sec.subtitle)}</p>` +
+      `</header>` +
+      `<div class="project-stack">${cardsHtml}</div>`;
+
+    // Bind evidence collapse toggles
+    el.querySelectorAll('.evidence-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.getAttribute('data-evidence-idx');
+        const drawer = document.getElementById(`evidence-drawer-${idx}`);
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.querySelector('span').textContent = expanded ? '展开详细数据证据与里程碑' : '收起详细数据证据';
+        drawer.classList.toggle('is-open', !expanded);
+      });
+    });
+  }
+
+  function renderChartsSection() {
+    const el = document.getElementById('sec-charts');
+    const sec = DATA.chartsSection;
+
+    const segButtons = sec.mainChart.views
+      .map(
+        (v, idx) =>
+          `<button type="button" class="segmented-btn${idx === activeChartViewIdx ? ' is-active' : ''}" data-view-idx="${idx}">${escapeHtml(v.label)}</button>`
+      )
+      .join('');
+
+    const takeawaysHtml = sec.takeaways
+      .map(
+        (t, idx) =>
+          `<div class="takeaway-card reveal" style="--stagger:${idx * 60}ms">` +
+          `  <div class="takeaway-card__head">` +
+          `    <span class="takeaway-card__label">${escapeHtml(t.label)}</span>` +
+          `    <span class="takeaway-card__metric">${escapeHtml(t.metric)}</span>` +
+          `  </div>` +
+          `  <p class="takeaway-card__text">${escapeHtml(t.text)}</p>` +
+          `</div>`
+      )
+      .join('');
+
+    el.innerHTML =
+      `<header class="section-header reveal">` +
+      `  <div class="section-eyebrow">${escapeHtml(sec.eyebrow)}</div>` +
+      `  <h2 class="section-title">${escapeHtml(sec.conclusionTitle)}</h2>` +
+      `  <p class="section-subtitle">${escapeHtml(sec.subtitle)}</p>` +
+      `</header>` +
+      `<div class="grid-12">` +
+      `  <article class="card interactive-card chart-card col-span-8 reveal">` +
+      `    <div>` +
+      `      <div class="chart-card__head">` +
+      `        <div>` +
+      `          <h3 class="chart-card__title">${escapeHtml(sec.mainChart.title)}</h3>` +
+      `          <p class="chart-card__sub">${escapeHtml(sec.mainChart.subtitle)}</p>` +
+      `        </div>` +
+      `        <div class="segmented-control no-print" role="tablist" aria-label="图表视图切换">${segButtons}</div>` +
+      `      </div>` +
+      `      <div class="chart-legend" id="main-chart-legend"></div>` +
+      `    </div>` +
+      `    <div class="main-chart-stage" id="main-chart-stage"></div>` +
+      `  </article>` +
+      `  <article class="card interactive-card chart-card col-span-4 reveal" style="--stagger:60ms">` +
+      `    <div class="chart-card__head">` +
+      `      <div>` +
+      `        <h3 class="chart-card__title">${escapeHtml(sec.auxChart.title)}</h3>` +
+      `        <p class="chart-card__sub">${escapeHtml(sec.auxChart.subtitle)}</p>` +
+      `      </div>` +
+      `    </div>` +
+      (sec.auxChart.totalLabel
+        ? `<div class="aux-total"><span class="aux-total__label">${escapeHtml(sec.auxChart.totalLabel)}</span><span class="aux-total__val">${escapeHtml(sec.auxChart.totalValue || '')}</span></div>`
+        : '') +
+      `    <div class="aux-bars" id="aux-chart-stage"></div>` +
+      `  </article>` +
+      `</div>` +
+      `<div class="takeaways-grid">${takeawaysHtml}</div>`;
+
+    el.querySelectorAll('.segmented-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeChartViewIdx = Number(btn.getAttribute('data-view-idx'));
+        el.querySelectorAll('.segmented-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        drawAllVisualCharts();
+      });
+    });
+  }
+
+  function renderRetroAndRoadmap() {
+    const el = document.getElementById('sec-retro');
+    const sec = DATA.retroSection;
+
+    const keepItems = sec.keep.items
+      .map(
+        (it) =>
+          `<li class="retro-item">` +
+          `  <div class="retro-item__title"><span class="retro-dot retro-dot--keep"></span><span>${escapeHtml(it.title)}</span></div>` +
+          `  <p class="retro-item__detail">${escapeHtml(it.detail)}</p>` +
+          `</li>`
+      )
+      .join('');
+
+    const fixItems = sec.fix.items
+      .map(
+        (it) =>
+          `<li class="retro-item">` +
+          `  <div class="retro-item__title"><span class="retro-dot retro-dot--fix"></span><span>${escapeHtml(it.title)}</span></div>` +
+          `  <div class="fix-meta">` +
+          `    <div class="fix-meta__row"><span class="fix-meta__tag">根因</span>${escapeHtml(it.rootCause)}</div>` +
+          `    <div class="fix-meta__row"><span class="fix-meta__tag fix-meta__tag--sol">2027 解法</span>${escapeHtml(it.solution2027)}</div>` +
+          `  </div>` +
+          `</li>`
+      )
+      .join('');
+
+    const quartersHtml = sec.roadmap.quarters
+      .map((q, idx) => {
+        const msHtml = q.milestones.map((m) => `<li>${escapeHtml(m)}</li>`).join('');
+        return (
+          `<div class="quarter-col reveal" style="--stagger:${idx * 60}ms">` +
+          `  <div class="quarter-node">` +
+          `    <span class="quarter-node__dot"></span>` +
+          `    <span class="quarter-node__code">${escapeHtml(q.quarter)}</span>` +
+          `    <span class="quarter-node__theme">${escapeHtml(q.theme)}</span>` +
+          `  </div>` +
+          `  <div class="quarter-card">` +
+          `    <div>` +
+          `      <h4 class="quarter-card__goal">${escapeHtml(q.goal)}</h4>` +
+          `      <ul class="quarter-milestones">${msHtml}</ul>` +
+          `    </div>` +
+          `    <div class="quarter-support">所需支持 · ${escapeHtml(q.support)}</div>` +
+          `  </div>` +
+          `</div>`
+        );
+      })
+      .join('');
+
+    el.innerHTML =
+      `<header class="section-header reveal">` +
+      `  <div class="section-eyebrow">${escapeHtml(sec.eyebrow)}</div>` +
+      `  <h2 class="section-title">${escapeHtml(sec.conclusionTitle)}</h2>` +
+      `  <p class="section-subtitle">${escapeHtml(sec.subtitle)}</p>` +
+      `</header>` +
+      `<div class="retro-pair">` +
+      `  <article class="card interactive-card retro-card retro-card--keep reveal">` +
+      `    <div class="retro-card__head">` +
+      `      <h3 class="retro-card__title">${escapeHtml(sec.keep.title)}</h3>` +
+      `      <span class="retro-badge retro-badge--keep">${escapeHtml(sec.keep.tag)}</span>` +
+      `    </div>` +
+      `    <ul class="retro-list">${keepItems}</ul>` +
+      `  </article>` +
+      `  <article class="card interactive-card retro-card retro-card--fix reveal" style="--stagger:60ms">` +
+      `    <div class="retro-card__head">` +
+      `      <h3 class="retro-card__title">${escapeHtml(sec.fix.title)}</h3>` +
+      `      <span class="retro-badge retro-badge--fix">${escapeHtml(sec.fix.tag)}</span>` +
+      `    </div>` +
+      `    <ul class="retro-list">${fixItems}</ul>` +
+      `  </article>` +
+      `</div>` +
+      `<article class="card roadmap-panel reveal">` +
+      `  <div class="roadmap-head">` +
+      `    <h3 class="roadmap-head__title">${escapeHtml(sec.roadmap.title)}</h3>` +
+      `    <span class="roadmap-head__sub">${escapeHtml(sec.roadmap.subtitle)}</span>` +
+      `  </div>` +
+      `  <div class="roadmap-track">${quartersHtml}</div>` +
+      `</article>`;
+  }
+
+  function renderClosing() {
+    const el = document.getElementById('sec-closing');
+    const c = DATA.closingSection;
+
+    el.innerHTML =
+      `<div class="closing-hero reveal">` +
+      `  <div class="section-eyebrow">${escapeHtml(c.eyebrow)}</div>` +
+      `  <h2 class="closing-heading">${escapeHtml(c.thanksHeading)}</h2>` +
+      `  <p class="closing-commitment">${escapeHtml(c.commitment)}</p>` +
+      `</div>` +
+      `<div class="closing-band reveal" style="--stagger:60ms">` +
+      `  <div class="closing-contact">` +
+      `    <div class="qr-placeholder" title="${escapeHtml(c.qrLabel || '企微 / 联系名片占位')}">${ICONS.qr}</div>` +
+      `    <div>` +
+      `      <div class="closing-contact__name">${escapeHtml(c.contactName)}</div>` +
+      `      <div class="closing-contact__role">${escapeHtml(c.contactRole)}</div>` +
+      `      <div class="closing-contact__links">` +
+      `        <span>${escapeHtml(c.contactEmail)}</span>` +
+      `        <span>${escapeHtml(c.contactHandle)}</span>` +
+      `      </div>` +
+      `    </div>` +
+      `  </div>` +
+      `  <div class="closing-actions">` +
+      `    <span class="closing-note">${escapeHtml(c.archiveNote)}</span>` +
+      `    <button type="button" class="closing-print-btn no-print" id="closing-print-btn">${ICONS.print}<span>一键导出 A4 横版 PDF</span></button>` +
+      `  </div>` +
+      `</div>`;
+
+    const printBtn = document.getElementById('closing-print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        Motion.snapAllImmediate();
+        window.print();
+      });
+    }
+  }
+
+  function drawAllVisualCharts() {
+    // 1. KPI Sparklines
+    DATA.kpiSection.items.forEach((item, idx) => {
+      const target = document.getElementById(`kpi-spark-${idx}`);
+      if (target) {
+        renderSparkline(target, item.sparkline, item.sparklineUnit || item.unit, item.name, idx);
+      }
+    });
+
+    // 2. Main Interactive Chart
+    const stage = document.getElementById('main-chart-stage');
+    const legend = document.getElementById('main-chart-legend');
+    const view = DATA.chartsSection.mainChart.views[activeChartViewIdx] || DATA.chartsSection.mainChart.views[0];
+    if (stage && legend && view) {
+      renderMainChart(stage, legend, view);
+    }
+
+    // 3. Auxiliary Chart
+    const auxStage = document.getElementById('aux-chart-stage');
+    if (auxStage) {
+      renderAuxChart(auxStage, DATA.chartsSection.auxChart);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Floating Toolbar: Theme Switch / Fullscreen Presentation / PDF Export
+     ------------------------------------------------------------------------ */
+  function renderToolbar() {
+    const bar = document.getElementById('floating-toolbar');
+    const allowSwitch = !DATA.theme || DATA.theme.allowSwitch !== false;
+    const lockEnabled = Boolean(DATA.accessLock && DATA.accessLock.enabled && DATA.accessLock.passwordSha256);
+
+    const nextThemeLabel = () => (currentTheme === 'warm-editorial' ? '切换暗夜风' : '切换暖白风');
+
+    bar.innerHTML =
+      (allowSwitch
+        ? `<button type="button" class="toolbar-btn" id="btn-theme-toggle" title="切换风格 A（暖白出版物）与风格 B（高管暗夜）">${ICONS.theme}<span id="lbl-theme-toggle">${nextThemeLabel()}</span></button><span class="toolbar-divider"></span>`
+        : '') +
+      `<button type="button" class="toolbar-btn toolbar-btn__hide-sm" id="btn-fullscreen" title="演讲全屏模式">${ICONS.fullscreen}<span id="lbl-fullscreen">演讲全屏</span></button>` +
+      `<span class="toolbar-divider toolbar-btn__hide-sm"></span>` +
+      (lockEnabled
+        ? `<button type="button" class="toolbar-btn toolbar-btn__hide-sm" id="btn-relock" title="重新锁定报告">${ICONS.lock}<span>锁定</span></button><span class="toolbar-divider toolbar-btn__hide-sm"></span>`
+        : '') +
+      `<button type="button" class="toolbar-btn toolbar-btn--primary" id="btn-print" title="一键导出 A4 横版 PDF">${ICONS.print}<span>导出 PDF</span></button>`;
+
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        currentTheme = currentTheme === 'warm-editorial' ? 'executive-dark' : 'warm-editorial';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        document.getElementById('lbl-theme-toggle').textContent = nextThemeLabel();
+        // Wait a frame so computed CSS variables reflect the new theme
+        requestAnimationFrame(() => drawAllVisualCharts());
+      });
+    }
+
+    const fsBtn = document.getElementById('btn-fullscreen');
+    if (fsBtn) {
+      const updateFsLabel = () => {
+        const lbl = document.getElementById('lbl-fullscreen');
+        if (lbl) lbl.textContent = document.fullscreenElement ? '退出全屏' : '演讲全屏';
+      };
+      fsBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen && document.exitFullscreen().catch(() => {});
+        }
+      });
+      document.addEventListener('fullscreenchange', updateFsLabel);
+    }
+
+    const printBtn = document.getElementById('btn-print');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        Motion.snapAllImmediate();
+        window.print();
+      });
+    }
+
+    const relockBtn = document.getElementById('btn-relock');
+    if (relockBtn) {
+      relockBtn.addEventListener('click', () => {
+        try {
+          sessionStorage.removeItem(lockStorageKey());
+        } catch (_e) {}
+        showLockGate();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Access Password Lock Gate (Web Crypto + Pure-JS SHA-256 Fallback)
+     ------------------------------------------------------------------------ */
+  function lockStorageKey() {
+    const hash = (DATA.accessLock && DATA.accessLock.passwordSha256) || 'default';
+    return `yer_unlocked_${hash.slice(0, 12)}`;
+  }
+
+  function revealReportContent() {
+    document.body.classList.remove('is-locked');
+    const lockEl = document.getElementById('lock-screen');
+    if (lockEl) lockEl.hidden = true;
+    drawAllVisualCharts();
+    if (!motionStarted) {
+      motionStarted = true;
+      Motion.start();
+    }
+  }
+
+  function showLockGate() {
+    const cfg = DATA.accessLock;
+    const lockEl = document.getElementById('lock-screen');
+    document.body.classList.add('is-locked');
+    lockEl.hidden = false;
+
+    const demoHintText = String(cfg.demoHint || '').trim();
+    const demoHintHtml = demoHintText
+      ? `<div class="lock-demo-hint">${escapeHtml(demoHintText)}</div>`
+      : '';
+
+    lockEl.innerHTML =
+      `<div class="lock-card">` +
+      `  <div class="lock-card__meta">${ICONS.lock}<span>${escapeHtml(DATA.meta.reportYear || '2026')} CONFIDENTIAL REPORT</span></div>` +
+      `  <h1 class="lock-card__title">${escapeHtml(cfg.title || '访问验证')}</h1>` +
+      `  <p class="lock-card__subtitle">${escapeHtml(cfg.subtitle || '本年度经营报告已开启口令保护，请输入访问口令继续查阅。')}</p>` +
+      `  <form class="lock-form" id="lock-form" autocomplete="off">` +
+      `    <div class="lock-input-wrap">` +
+      `      <label class="sr-only" for="lock-password-input">访问口令</label>` +
+      `      <input id="lock-password-input" class="lock-input" type="password" placeholder="${escapeHtml(cfg.placeholder || '请输入访问口令')}" required autofocus />` +
+      `    </div>` +
+      `    <button type="submit" class="lock-submit">验证并进入报告</button>` +
+      `    <div class="lock-feedback" id="lock-feedback" role="alert" aria-live="polite"></div>` +
+      `  </form>` +
+      demoHintHtml +
+      `  <div class="lock-hint">` +
+      `    <span>${escapeHtml(cfg.hint || '本地加密保护 · 离线安全查阅')}</span>` +
+      `    <span>${escapeHtml(DATA.meta.author)}</span>` +
+      `  </div>` +
+      `</div>`;
+
+    const form = document.getElementById('lock-form');
+    const input = document.getElementById('lock-password-input');
+    const feedback = document.getElementById('lock-feedback');
+    const expected = String(cfg.passwordSha256 || '').trim().toLowerCase();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) {
+        feedback.textContent = '请输入访问口令。';
+        return;
+      }
+      feedback.textContent = '';
+      const actual = (await sha256Hex(raw)).toLowerCase();
+      if (actual === expected) {
+        try {
+          sessionStorage.setItem(lockStorageKey(), '1');
+        } catch (_err) {}
+        revealReportContent();
+      } else {
+        feedback.textContent = '口令校验未通过，请确认后重试。';
+        input.select();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Initial Render & Boot Sequence
+     ------------------------------------------------------------------------ */
+  renderToolbar();
+  renderCover();
+  renderKpis();
+  renderProjects();
+  renderChartsSection();
+  renderRetroAndRoadmap();
+  renderClosing();
+
+  const lockActive = Boolean(DATA.accessLock && DATA.accessLock.enabled && DATA.accessLock.passwordSha256);
+  let alreadyUnlocked = false;
+  if (lockActive) {
+    try {
+      alreadyUnlocked = sessionStorage.getItem(lockStorageKey()) === '1';
+    } catch (_err) {
+      alreadyUnlocked = false;
+    }
+  }
+
+  if (lockActive && !alreadyUnlocked) {
+    showLockGate();
+  } else {
+    revealReportContent();
+  }
+})();
+
+})();
+  </script>
+</body>
+</html>
